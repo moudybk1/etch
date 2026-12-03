@@ -1,189 +1,65 @@
-/* The printed 85 x 120 mm certificate card. Shared by Studio (live preview + print) and the landing page (specimen). */
-/* ---- 85x120mm certificate card (from design/printable-certificate-card.html, .card -> .pcard) ---- */
-.sheet {
-      display: flex;
-      justify-content: center;
-      gap: 14mm;
-      flex-wrap: wrap;
-    }
+/* The printed 85 x 120 mm passport card. Shared by Studio (live preview + print) and the landing page.
+   Printed on white stock, so it stays light: a signage-yellow band, black type, a 40 mm QR with its quiet zone. */
+.sheet { display: flex; justify-content: center; gap: 5mm; flex-wrap: wrap; }
+.pcard-wrap { position: relative; padding: 0; }
+.pcard {
+  width: 85mm; height: 120mm; position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: #FFFFFF; color: #0B0F1A;
+  border-radius: 3mm;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-ui);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.pcard::selection, .pcard ::selection { background: #0B0F1A; color: #FFFFFF; }
 
-    /* Exact 85mm x 120mm Portrait Certificate Card */
-    .pcard-wrap {
-      position: relative;
-      padding: 4mm;
-    }
-    .pcard {
-      width: 85mm;
-      height: 120mm;
-      background: #FDFCF9;
-      color: #141412;
-      border: 0.35mm solid #141412;
-      padding: 6.5mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .pcard::selection, .pcard ::selection { background: #141412; color: #FDFCF9; } /* paper even on an ink stage */
-    /* Subtle Corner Crop Marks */
-    .crop {
-      position: absolute;
-      width: 3.5mm;
-      height: 3.5mm;
-      border-color: #847E73;
-      border-style: solid;
-      border-width: 0;
-    }
-    .crop.tl { top: 0; left: 0; border-top-width: 0.25mm; border-left-width: 0.25mm; }
-    .crop.tr { top: 0; right: 0; border-top-width: 0.25mm; border-right-width: 0.25mm; }
-    .crop.bl { bottom: 0; left: 0; border-bottom-width: 0.25mm; border-left-width: 0.25mm; }
-    .crop.br { bottom: 0; right: 0; border-bottom-width: 0.25mm; border-right-width: 0.25mm; }
-
-    .pcard-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 3mm;
-      border-bottom: 0.35mm solid #141412;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 6.8pt;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .pcard-wordmark {
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-
-    .pcard-brand {
-      margin-top: 4mm;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 6.5pt;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #57534E;
-    }
-    .pcard-title {
-      margin: 1.8mm 0 0;
-      font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-      font-size: 14.5pt;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    /* QR Frame */
-    .qr-zone {
-      margin: 4.5mm auto;
-      width: 44mm;
-      height: 44mm;
-      border: 0.3mm solid #D6D0C4;
-      background: #FFFFFF;
-      padding: 3mm;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .qr-caption {
-      text-align: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 6.2pt;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #57534E;
-      line-height: 1.5;
-    }
-
-    .pcard-footer {
-      padding-top: 3mm;
-      border-top: 0.3mm solid #D6D0C4;
-      display: flex;
-      justify-content: space-between;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 6pt;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #57534E;
-    }
-
-    /* Back Side Ledger + Sealed PIN Box */
-    .back-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.25mm;
-      background: #D6D0C4;
-      border: 0.25mm solid #D6D0C4;
-      margin-top: 4mm;
-    }
-    .back-cell {
-      background: #FDFCF9;
-      padding: 2.5mm;
-    }
-    .bk {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 5.8pt;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6B665C;
-      margin-bottom: 1mm;
-    }
-    .bv {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 7.2pt;
-      color: #141412;
-    }
-
-    .pin-seal-wrap {
-      margin: 6mm 0;
-      border: 0.35mm solid #141412;
-      background: #F6F4EE;
-      padding: 4mm;
-      text-align: center;
-    }
-    .pin-seal-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 6.2pt;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #57534E;
-      margin-bottom: 2.5mm;
-    }
-    .pin-scratch-box {
-      border: 0.3mm dashed #57534E;
-      background: #FDFCF9;
-      padding: 3.5mm 2mm;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14pt;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: #141412;
-    }
-    .pin-sub {
-      margin-top: 2mm;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 5.8pt;
-      color: #6B665C;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .steps-list {
-      margin: 0;
-      padding-left: 4mm;
-      font-size: 7.2pt;
-      line-height: 1.5;
-      color: #57534E;
-    }
-    .steps-list li { margin-bottom: 1.5mm; }
-
-/* ---- card fixes for live data ---- */
+.pcard-band {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 3.2mm 5mm; background: #FFD400; color: #0B0F1A;
+  font-family: var(--font-sign); font-weight: 700; font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pcard-mark { font-weight: 800; font-size: 12pt; letter-spacing: 0.2em; }
+.pcard-main { flex: 1; display: flex; flex-direction: column; padding: 4mm 5mm 0; min-height: 0; }
+.pcard-brand { font-family: var(--font-sign); font-weight: 700; font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5368; }
+.pcard-title {
+  margin: 1.2mm 0 0; font-family: var(--font-sign); font-weight: 800; font-size: 13.5pt; line-height: 1.04;
+  text-transform: none; letter-spacing: -0.005em; color: #0B0F1A;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.qr-zone {
+  width: 40mm; height: 40mm; margin: auto auto 0; padding: 3mm; margin-top: auto; margin-bottom: auto; /* QR >= 38 mm plus quiet zone */
+  display: grid; place-items: center; box-sizing: content-box;
+}
 .qr-zone svg { width: 100%; height: 100%; display: block; }
-.qr-pending { font-family: var(--font-mono); font-size: 6.5pt; color: #6B665C; text-align: center; letter-spacing: 0.08em; }
-.pin-pending { font-size: 10pt; color: #6B665C; }
-.sheet { gap: 4mm; }
-.pcard-wrap { padding: 3mm; }
-/* keep the card back inside 120mm even with long material strings */
-.pcard { overflow: hidden; }
-.back-cell { min-width: 0; }
-.bv { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pin-seal-wrap { margin: 4mm 0; padding: 3mm; }
-.steps-list li { margin-bottom: 1mm; }
+.qr-zone svg rect[fill="#ffffff"], .qr-zone svg rect[fill="white"] { fill: #FFFFFF; }
+.qr-pending {
+  width: 100%; height: 100%; display: grid; place-items: center; text-align: center;
+  border: 0.5mm dashed #B9C0CF; border-radius: 2mm; color: #4A5368;
+  font-family: var(--font-sign); font-weight: 700; font-size: 8pt; letter-spacing: 0.1em; line-height: 1.3;
+}
+.qr-caption { margin: 0 0 3mm; text-align: center; font-size: 6.5pt; font-weight: 500; color: #4A5368; line-height: 1.35; }
+.pcard-footer {
+  display: flex; justify-content: space-between; gap: 3mm;
+  padding: 2.6mm 5mm; background: #0B0F1A; color: #FFFFFF;
+  font-family: var(--font-mono); font-size: 6.5pt; letter-spacing: 0.04em;
+}
+.pcard-footer span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Back of the card */
+.back-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 4mm; margin-top: 1mm; }
+.back-cell { min-width: 0; border-top: 0.3mm solid #D5DAE5; padding-top: 1.2mm; }
+.bk { font-family: var(--font-sign); font-weight: 700; font-size: 6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5368; }
+.bv { font-family: var(--font-sign); font-weight: 700; font-size: 9pt; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pin-seal-wrap { margin: 4mm 0 3mm; padding: 3mm; border-radius: 2mm; background: #0B0F1A; color: #FFFFFF; text-align: center; }
+.pin-seal-label { font-family: var(--font-sign); font-weight: 700; font-size: 6.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: #FFD400; }
+.pin-scratch-box {
+  margin: 2mm auto 1.5mm; width: 49mm; height: 13mm; display: grid; place-items: center;
+  border-radius: 1.5mm; background: #FFFFFF; color: #0B0F1A;
+  font-family: var(--font-mono); font-weight: 600; font-size: 15pt; letter-spacing: 0.08em;
+}
+.pin-scratch-box.sealed { background: repeating-linear-gradient(135deg, #C9CFDB 0 1.2mm, #B4BBC9 1.2mm 2.4mm); color: #4A5368; font-family: var(--font-sign); font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; }
+.pin-pending { font-family: var(--font-sign); font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; color: #4A5368; }
+.pin-sub { font-size: 5.8pt; color: #A9B2C6; }
+.steps-list { margin: 0; padding-left: 4mm; font-size: 6.8pt; line-height: 1.4; color: #2A3142; }
+.steps-list li { margin-bottom: 0.8mm; }
+.steps-list strong { font-weight: 700; color: #0B0F1A; }

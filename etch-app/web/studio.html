@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-id-title="Etch — Issuer Studio &amp; Radar Anti-Pemalsuan">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,22 +10,23 @@
   <header class="topbar ink">
     <a class="wordmark" href="/" aria-label="Etch home">ETCH</a>
     <nav class="nav-tabs hidden" id="nav" role="tablist" aria-label="Studio sections">
-      <button class="nav-tab" id="navIssue" role="tab" aria-selected="true" aria-controls="tabIssue">Issue &amp; print card</button>
-      <button class="nav-tab" id="navRadar" role="tab" aria-selected="false" aria-controls="tabRadar">Anti-counterfeit radar <span class="nav-count hidden" id="navAlerts"></span></button>
+      <button class="nav-tab" id="navIssue" role="tab" aria-selected="true" aria-controls="tabIssue" data-id="Terbitkan &amp; cetak kartu">Issue &amp; print card</button>
+      <button class="nav-tab" id="navRadar" role="tab" aria-selected="false" aria-controls="tabRadar"><span data-id="Radar anti-pemalsuan">Anti-counterfeit radar</span> <span class="nav-count hidden" id="navAlerts"></span></button>
     </nav>
     <div class="account">
+      <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="id" lang="id">ID</button></div>
       <div class="account-id">
-        <div class="account-name" id="accountName">Not connected</div>
+        <div class="account-name" id="accountName" data-id="Belum terhubung">Not connected</div>
         <div class="account-sub" id="accountSub"></div>
       </div>
-      <button class="btn sm ghost hidden" id="signOut" type="button">Sign out</button>
+      <button class="btn sm ghost hidden" id="signOut" type="button" data-id="Keluar">Sign out</button>
     </div>
   </header>
 
   <main class="container">
     <!-- Gate: connect wallet -> sign in -> register brand -->
     <section id="gate" class="gate">
-      <h1 class="page-title" id="gateTitle">Connect your brand wallet</h1>
+      <h1 class="page-title" id="gateTitle" data-id="Hubungkan wallet brand Anda">Connect your brand wallet</h1>
       <div id="gateBody"></div>
       <div id="gateStatus" class="notice hidden" role="status"></div>
     </section>
@@ -33,138 +34,134 @@
     <!-- TAB 1 -->
     <section id="tabIssue" class="hidden" role="tabpanel" aria-labelledby="navIssue">
       <div class="page-head ink">
-        <h1 class="page-title">Issue Immortal Physical Passport</h1>
-        <div class="mono-k">PIN &amp; salt generated in this browser · never stored</div>
+        <h1 class="page-title" data-id="Terbitkan paspor">Issue a passport</h1>
+        <div class="mono-k" data-id="PIN dan salt dibuat di browser ini dan tidak pernah disimpan">PIN and salt are generated in this browser and never stored</div>
       </div>
 
       <div class="issue-grid">
         <form class="panel" id="issueForm" autocomplete="off">
           <fieldset>
-            <legend>Artifact</legend>
+            <legend data-id="Barang">Artifact</legend>
             <div class="form-grid">
               <div class="form-full">
-                <label for="fTitle">Title</label>
+                <label for="fTitle" data-id="Judul">Title</label>
                 <input id="fTitle" required maxlength="180" placeholder="Hand-Forged 925 Sterling Filigree Signet Ring" />
               </div>
               <div class="form-full">
-                <label for="fMaterial">Material &amp; weight</label>
-                <input id="fMaterial" required maxlength="240" placeholder="925 Sterling Silver · 14.2 gr" />
+                <label for="fMaterial" data-id="Bahan &amp; berat">Material &amp; weight</label>
+                <input id="fMaterial" required maxlength="240" placeholder="925 Sterling Silver · 14.2 gr" data-id-ph="Perak 925 · 14,2 gr" />
               </div>
               <div class="form-full">
-                <label for="fArtisan">Artisan <span class="opt">· optional</span></label>
+                <label for="fArtisan" data-id-html="Perajin &lt;span class=&quot;opt&quot;&gt;· opsional&lt;/span&gt;">Artisan <span class="opt">· optional</span></label>
                 <input id="fArtisan" maxlength="80" placeholder="M. Sudirman" />
               </div>
               <div class="form-full">
-                <label for="fNote">Archival note <span class="opt">· optional</span></label>
-                <textarea id="fNote" maxlength="400" placeholder="Individually hand-chiseled using traditional fine-wire filigree soldering…"></textarea>
+                <label for="fNote" data-id-html="Catatan perajin &lt;span class=&quot;opt&quot;&gt;· opsional&lt;/span&gt;">Maker's note <span class="opt">· optional</span></label>
+                <textarea id="fNote" maxlength="400" placeholder="Individually hand-chiseled using traditional fine-wire filigree soldering…" data-id-ph="Dipahat tangan satu per satu dengan teknik solder filigri kawat halus tradisional…"></textarea>
               </div>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Record</legend>
+            <legend data-id="Catatan">Record</legend>
             <div class="form-grid">
               <div class="form-full">
-                <label for="fSerial">Serial number</label>
+                <label for="fSerial" data-id="Nomor seri">Serial number</label>
                 <input id="fSerial" class="mono" required maxlength="64" placeholder="KTG-SLV-2026-0042" spellcheck="false" aria-describedby="fSerialHint" />
-                <p class="hint" id="fSerialHint">Unique per item. Printed on the card and locked to your wallet on-chain.</p>
+                <p class="hint" id="fSerialHint" data-id="Unik per barang. Dicetak di kartu dan terkunci ke wallet Anda di on-chain.">Unique per item. Printed on the card and locked to your wallet on-chain.</p>
               </div>
               <div>
-                <label for="fEdition">Edition</label>
+                <label for="fEdition" data-id="Edisi">Edition</label>
                 <input id="fEdition" class="mono" required maxlength="40" placeholder="01 / 10" />
               </div>
               <div>
-                <label for="fDate">Manufactured</label>
+                <label for="fDate" data-id="Tanggal dibuat">Manufactured</label>
                 <input id="fDate" type="date" required />
               </div>
               <div class="form-full">
-                <label for="fWarranty">Warranty</label>
+                <label for="fWarranty" data-id="Garansi">Warranty</label>
                 <select id="fWarranty">
-                  <option value="24">24 months (on-chain enforced)</option>
-                  <option value="12">12 months</option>
-                  <option value="60">60 months (heirloom)</option>
+                  <option value="24" data-id="24 bulan (ditegakkan on-chain)">24 months (on-chain enforced)</option>
+                  <option value="12" data-id="12 bulan">12 months</option>
+                  <option value="60" data-id="60 bulan (pusaka)">60 months (heirloom)</option>
                 </select>
               </div>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend>Photographs</legend>
+            <legend data-id="Foto">Photographs</legend>
             <div class="form-grid">
               <div class="form-full">
-                <label for="fHero">Hero macro photo</label>
+                <label for="fHero" data-id="Foto makro utama">Hero macro photo</label>
                 <div class="file-row"><input id="fHero" type="file" accept="image/*" required aria-describedby="fHeroHint" /></div>
-                <p class="hint" id="fHeroHint">Shown first on the passport. Resized to 1600 px WebP before upload.</p>
+                <p class="hint" id="fHeroHint" data-id="Tampil pertama di paspor. Diperkecil ke WebP 1600 px sebelum diunggah.">Shown first on the passport. Resized to 1600 px WebP before upload.</p>
               </div>
               <div class="form-full">
-                <label for="fDetail">Detail or hallmark photo <span class="opt">· optional</span></label>
+                <label for="fDetail" data-id-html="Foto detail atau cap &lt;span class=&quot;opt&quot;&gt;· opsional&lt;/span&gt;">Detail or hallmark photo <span class="opt">· optional</span></label>
                 <div class="file-row"><input id="fDetail" type="file" accept="image/*" /></div>
               </div>
               <div class="form-full">
-                <label for="fClip">Craftsmanship clip <span class="opt">· optional, MP4 up to 8 MB</span></label>
+                <label for="fClip" data-id-html="Klip proses pembuatan &lt;span class=&quot;opt&quot;&gt;· opsional, MP4 maks. 8 MB&lt;/span&gt;">Craftsmanship clip <span class="opt">· optional, MP4 up to 8 MB</span></label>
                 <input id="fClip" type="file" accept="video/mp4,video/webm" />
               </div>
             </div>
           </fieldset>
 
-          <button class="btn block lg" id="mintBtn" type="submit">Mint passport on X Layer</button>
-          <p class="hint">Uploads the media, generates the sealed PIN here, then asks your wallet to sign one transaction.</p>
+          <button class="btn block lg" id="mintBtn" type="submit" data-id="Mint paspor di X Layer">Mint passport on X Layer</button>
+          <p class="hint" data-id="Mengunggah media, membuat PIN tersegel di sini, lalu meminta wallet Anda menandatangani satu transaksi.">Uploads the media, generates the sealed PIN here, then asks your wallet to sign one transaction.</p>
           <div id="issueStatus" class="notice log hidden" role="status"></div>
         </form>
 
         <aside class="panel preview ink" id="previewCard" aria-label="Certificate card preview">
           <div class="preview-head no-print">
-            <h2 class="h2">Certificate card</h2>
-            <span class="mono-k">85 × 120 mm · front &amp; back · print at 100%</span>
+            <h2 class="h2" data-id="Kartu sertifikat">Certificate card</h2>
+            <span class="mono-k" data-id="85 × 120 mm · depan dan belakang · cetak 100%">85 × 120 mm · front and back · print at 100%</span>
           </div>
           <div class="sheet">
             <div class="pcard-wrap">
-              <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
               <div class="pcard">
-                <div>
-                  <div class="pcard-header"><span class="pcard-wordmark" style="letter-spacing: 0.28em;">ETCH</span><span>ARCHIVAL CERTIFICATE</span></div>
+                <div class="pcard-band"><span class="pcard-mark">ETCH</span><span data-id="Paspor produk">Product passport</span></div>
+                <div class="pcard-main">
                   <div class="pcard-brand" id="cBrand"></div>
                   <h1 class="pcard-title" id="cTitle">Artifact title</h1>
+                  <div class="qr-zone" id="cQr"><div class="qr-pending" data-id-html="QR LIVE&lt;br/&gt;SETELAH MINT">LIVE QR<br/>AFTER MINT</div></div>
+                  <div class="qr-caption" data-id="Pindai dengan kamera ponsel · tanpa aplikasi, tanpa wallet">Scan with your phone camera · no app, no wallet</div>
                 </div>
-                <div>
-                  <div class="qr-zone" id="cQr"><div class="qr-pending">LIVE QR<br/>AFTER MINT</div></div>
-                  <div class="qr-caption">Point native camera to verify origin<br/>No app download · No crypto wallet required</div>
-                </div>
-                <div class="pcard-footer"><span id="cSerialFoot">NO. —</span><span>IMMORTAL · X LAYER DEWEB</span></div>
+                <div class="pcard-footer"><span id="cSerialFoot">NO. —</span><span>X LAYER DEWEB</span></div>
               </div>
             </div>
             <div class="pcard-wrap">
-              <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
               <div class="pcard">
-                <div>
-                  <div class="pcard-header"><span class="pcard-wordmark">PROVENANCE RECORD</span><span id="cEdition">EDITION —</span></div>
+                <div class="pcard-band"><span data-id="Catatan asal-usul">Provenance record</span><span id="cEdition">EDITION —</span></div>
+                <div class="pcard-main">
                   <div class="back-grid">
-                    <div class="back-cell"><div class="bk">Serial Number</div><div class="bv" id="cSerial">—</div></div>
-                    <div class="back-cell"><div class="bk">Material</div><div class="bv" id="cMaterial">—</div></div>
-                    <div class="back-cell"><div class="bk">Date Forged</div><div class="bv" id="cDate">—</div></div>
-                    <div class="back-cell"><div class="bk">Warranty</div><div class="bv" id="cWarranty">24 MONTHS</div></div>
+                    <div class="back-cell"><div class="bk" data-id="Nomor seri">Serial number</div><div class="bv" id="cSerial">—</div></div>
+                    <div class="back-cell"><div class="bk" data-id="Bahan">Material</div><div class="bv" id="cMaterial">—</div></div>
+                    <div class="back-cell"><div class="bk" data-id="Dibuat">Made</div><div class="bv" id="cDate">—</div></div>
+                    <div class="back-cell"><div class="bk" data-id="Garansi">Warranty</div><div class="bv" id="cWarranty">24 MONTHS</div></div>
                   </div>
                   <div class="pin-seal-wrap">
-                    <div class="pin-seal-label">One-Time Ownership Claim PIN</div>
-                    <div class="pin-scratch-box pin-pending" id="cPin">PENDING MINT</div>
-                    <div class="pin-sub">Cover with 45×15mm scratch-off seal</div>
+                    <div class="pin-seal-label" data-id="PIN kepemilikan sekali pakai">One-time ownership PIN</div>
+                    <div class="pin-scratch-box pin-pending" id="cPin" data-id="MENUNGGU MINT">PENDING MINT</div>
+                    <div class="pin-sub" data-id="Tutup dengan segel gosok 45 × 15 mm">Cover with a 45 × 15 mm scratch-off seal</div>
                   </div>
                   <ol class="steps-list">
-                    <li>Scan the front QR with your phone camera.</li>
-                    <li>Reveal the PIN above and tap <strong>Claim Ownership (0 Gas)</strong>.</li>
-                    <li>Save your Recovery Code for resale. Copied QRs trigger a Clone Alert.</li>
+                    <li data-id="Pindai QR di depan dengan kamera ponsel.">Scan the front QR with your phone camera.</li>
+                    <li data-id-html="Gosok segel lalu ketuk &lt;strong&gt;Klaim kepemilikan&lt;/strong&gt;. Gratis, tanpa wallet.">Scratch the seal and tap <strong>Claim ownership</strong>. Free, no wallet.</li>
+                    <li data-id="Simpan Recovery Code untuk dijual lagi. QR salinan memicu Clone Alert.">Keep your Recovery Code for resale. Copied QRs trigger a Clone Alert.</li>
                   </ol>
                 </div>
-                <div class="pcard-footer"><span>CIRCUIT: ETCHVERIFYGATE</span><span>VERIFIED ON X LAYER</span></div>
+                <div class="pcard-footer"><span>CIRCUIT · ETCHVERIFYGATE</span><span>X LAYER</span></div>
               </div>
             </div>
           </div>
-          <p class="hint no-print" id="previewHint">Updates as you type. The live QR and the sealed PIN appear after minting.</p>
+          <p class="hint no-print" id="previewHint" data-id="Berubah saat Anda mengetik. QR live dan PIN tersegel muncul setelah mint.">Updates as you type. The live QR and the sealed PIN appear after minting.</p>
           <div id="afterMint" class="after-mint no-print hidden">
             <div class="notice ok" id="mintNote" role="status"></div>
             <div class="mint-actions">
-              <button class="btn paper" id="printBtn" type="button">Print card / save PDF</button>
-              <button class="btn ghost" id="purgeBtn" type="button">Card printed — issue next item</button>
+              <button class="btn paper" id="printBtn" type="button" data-id="Cetak kartu / simpan PDF">Print card / save PDF</button>
+              <button class="btn ghost" id="purgeBtn" type="button" data-id="Kartu sudah dicetak — terbitkan berikutnya">Card printed — issue next item</button>
             </div>
           </div>
         </aside>
@@ -174,28 +171,28 @@
     <!-- TAB 2 -->
     <section id="tabRadar" class="hidden" role="tabpanel" aria-labelledby="navRadar">
       <div class="page-head ink">
-        <h1 class="page-title">Brand Anti-Counterfeit Radar</h1>
-        <div class="mono-k live" id="radarClock" role="status">Connecting…</div>
+        <h1 class="page-title" data-id="Radar anti-pemalsuan">Anti-counterfeit Radar</h1>
+        <div class="mono-k live" id="radarClock" role="status" data-id="Menghubungkan…">Connecting…</div>
       </div>
 
       <div class="kpi-grid ink">
-        <div class="kpi-card"><div class="mono-k">Issued passports</div><div class="kpi-val" id="kpiIssued">0</div></div>
-        <div class="kpi-card"><div class="mono-k">Claimed by buyers</div><div class="kpi-val" id="kpiClaimed">0</div></div>
-        <div class="kpi-card"><div class="mono-k">Scans, last 24 h</div><div class="kpi-val" id="kpiScans">0</div></div>
-        <div class="kpi-card" id="kpiAlertCard"><div class="mono-k">Clone &amp; lock alerts</div><div class="kpi-val" id="kpiAlerts">0</div></div>
+        <div class="kpi-card"><div class="mono-k" data-id="Paspor diterbitkan">Issued passports</div><div class="kpi-val flap" id="kpiIssued">00</div></div>
+        <div class="kpi-card"><div class="mono-k" data-id="Diklaim pembeli">Claimed by buyers</div><div class="kpi-val flap" id="kpiClaimed">00</div></div>
+        <div class="kpi-card"><div class="mono-k" data-id="Pemindaian, 24 jam terakhir">Scans, last 24 h</div><div class="kpi-val flap" id="kpiScans">00</div></div>
+        <div class="kpi-card" id="kpiAlertCard"><div class="mono-k" data-id="Peringatan clone &amp; kunci">Clone &amp; lock alerts</div><div class="kpi-val flap" id="kpiAlerts">00</div></div>
       </div>
 
       <div class="section-head">
-        <h2 class="h2">Activity</h2>
-        <div class="seg" role="group" aria-label="Filter activity">
-          <button type="button" id="fltAll" aria-pressed="true">All</button>
-          <button type="button" id="fltAlerts" aria-pressed="false">Alerts only</button>
+        <h2 class="h2" data-id="Aktivitas">Activity</h2>
+        <div class="seg" role="group" aria-label="Filter activity" data-id-aria="Saring aktivitas">
+          <button type="button" id="fltAll" aria-pressed="true" data-id="Semua">All</button>
+          <button type="button" id="fltAlerts" aria-pressed="false" data-id="Peringatan saja">Alerts only</button>
         </div>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Time (UTC)</th><th>Serial no.</th><th>Event</th><th>Circuit verdict</th><th>Approx. location</th><th>X Layer proof</th></tr>
+            <tr><th data-id="Waktu (UTC)">Time (UTC)</th><th data-id="No. seri">Serial no.</th><th data-id="Kejadian">Event</th><th data-id="Verdict sirkuit">Circuit verdict</th><th data-id="Perkiraan lokasi">Approx. location</th><th data-id="Bukti X Layer">X Layer proof</th></tr>
           </thead>
           <tbody id="radarBody"></tbody>
         </table>
@@ -203,13 +200,13 @@
 
       <div class="section-gap">
         <div class="section-head">
-          <h2 class="h2">Passport ledger</h2>
+          <h2 class="h2" data-id="Daftar paspor">Passport ledger</h2>
           <span class="mono-k" id="ledgerCount"></span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Serial no.</th><th>Artifact</th><th>Status</th><th>Owner</th><th class="num">Failed PINs</th><th></th></tr>
+              <tr><th data-id="No. seri">Serial no.</th><th data-id="Barang">Artifact</th><th>Status</th><th data-id="Pemilik">Owner</th><th class="num" data-id="PIN gagal">Failed PINs</th><th></th></tr>
             </thead>
             <tbody id="ledgerBody"></tbody>
           </table>
@@ -224,11 +221,11 @@
       <h2 class="h2" id="dlgTitle"></h2>
       <p id="dlgBody"></p>
       <div id="dlgField">
-        <label for="dlgInput">Reason · stored on-chain</label>
+        <label for="dlgInput" data-id="Alasan · disimpan on-chain">Reason · stored on-chain</label>
         <input id="dlgInput" maxlength="120" spellcheck="false" />
       </div>
       <div class="dialog-actions">
-        <button class="btn outline" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn outline" value="cancel" formnovalidate data-id="Batal">Cancel</button>
         <button class="btn" id="dlgOk" value="ok"></button>
       </div>
     </form>

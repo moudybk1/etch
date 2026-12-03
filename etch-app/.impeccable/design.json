@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T17:02:10.427Z",
+  "title": "Design System: Etch",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Board Black",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Glass Panel",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Raised Panel",
+        "tonalRamp": [
+          "oklch(16% 0.016 265)",
+          "oklch(26% 0.020 265)",
+          "oklch(36% 0.026 265)",
+          "oklch(48% 0.032 265)",
+          "oklch(60% 0.033 265)",
+          "oklch(72% 0.027 265)",
+          "oklch(84% 0.020 265)",
+          "oklch(95% 0.015 265)"
+        ]
+      },
+      "cell": {
+        "role": "neutral",
+        "displayName": "Flap Cell",
+        "tonalRamp": [
+          "oklch(16% 0.016 265)",
+          "oklch(26% 0.020 265)",
+          "oklch(36% 0.026 265)",
+          "oklch(48% 0.032 265)",
+          "oklch(60% 0.033 265)",
+          "oklch(72% 0.027 265)",
+          "oklch(84% 0.020 265)",
+          "oklch(95% 0.015 265)"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "tonalRamp": [
+          "oklch(16% 0.020 265)",
+          "oklch(26% 0.026 265)",
+          "oklch(36% 0.033 265)",
+          "oklch(48% 0.041 265)",
+          "oklch(60% 0.042 265)",
+          "oklch(72% 0.034 265)",
+          "oklch(84% 0.026 265)",
+          "oklch(95% 0.019 265)"
+        ]
+      },
+      "seam-2": {
+        "role": "neutral",
+        "displayName": "Strong Seam",
+        "tonalRamp": [
+          "oklch(16% 0.022 265)",
+          "oklch(26% 0.029 265)",
+          "oklch(36% 0.036 265)",
+          "oklch(48% 0.045 265)",
+          "oklch(60% 0.046 265)",
+          "oklch(72% 0.038 265)",
+          "oklch(84% 0.029 265)",
+          "oklch(95% 0.021 265)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Flap White",
+        "tonalRamp": [
+          "oklch(16% 0.003 100)",
+          "oklch(26% 0.004 100)",
+          "oklch(36% 0.004 100)",
+          "oklch(48% 0.005 100)",
+          "oklch(60% 0.006 100)",
+          "oklch(72% 0.005 100)",
+          "oklch(84% 0.004 100)",
+          "oklch(95% 0.003 100)"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Signage Grey",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      },
+      "text-3": {
+        "role": "neutral",
+        "displayName": "Dim Grey",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      },
+      "sign": {
+        "role": "primary",
+        "displayName": "Signage Yellow",
+        "tonalRamp": [
+          "oklch(16% 0.084 95)",
+          "oklch(26% 0.111 95)",
+          "oklch(36% 0.138 95)",
+          "oklch(48% 0.171 95)",
+          "oklch(60% 0.176 95)",
+          "oklch(72% 0.144 95)",
+          "oklch(84% 0.111 95)",
+          "oklch(95% 0.081 95)"
+        ]
+      },
+      "sign-hi": {
+        "role": "primary",
+        "displayName": "Bright Signage",
+        "tonalRamp": [
+          "oklch(16% 0.075 95)",
+          "oklch(26% 0.100 95)",
+          "oklch(36% 0.124 95)",
+          "oklch(48% 0.153 95)",
+          "oklch(60% 0.158 95)",
+          "oklch(72% 0.129 95)",
+          "oklch(84% 0.100 95)",
+          "oklch(95% 0.073 95)"
+        ]
+      },
+      "sign-ink": {
+        "role": "primary",
+        "displayName": "Sign Ink",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Cleared Green",
+        "tonalRamp": [
+          "oklch(16% 0.084 155)",
+          "oklch(26% 0.111 155)",
+          "oklch(36% 0.138 155)",
+          "oklch(48% 0.171 155)",
+          "oklch(60% 0.176 155)",
+          "oklch(72% 0.144 155)",
+          "oklch(84% 0.111 155)",
+          "oklch(95% 0.081 155)"
+        ]
+      },
+      "ok-bg": {
+        "role": "tertiary",
+        "displayName": "Cleared Wash",
+        "tonalRamp": [
+          "oklch(16% 0.022 155)",
+          "oklch(26% 0.029 155)",
+          "oklch(36% 0.036 155)",
+          "oklch(48% 0.045 155)",
+          "oklch(60% 0.046 155)",
+          "oklch(72% 0.038 155)",
+          "oklch(84% 0.029 155)",
+          "oklch(95% 0.021 155)"
+        ]
+      },
+      "ok-ink": {
+        "role": "tertiary",
+        "displayName": "Cleared Ink",
+        "tonalRamp": [
+          "oklch(16% 0.022 155)",
+          "oklch(26% 0.029 155)",
+          "oklch(36% 0.036 155)",
+          "oklch(48% 0.045 155)",
+          "oklch(60% 0.046 155)",
+          "oklch(72% 0.038 155)",
+          "oklch(84% 0.029 155)",
+          "oklch(95% 0.021 155)"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "tonalRamp": [
+          "oklch(16% 0.097 28)",
+          "oklch(26% 0.129 28)",
+          "oklch(36% 0.160 28)",
+          "oklch(48% 0.198 28)",
+          "oklch(60% 0.204 28)",
+          "oklch(72% 0.167 28)",
+          "oklch(84% 0.129 28)",
+          "oklch(95% 0.094 28)"
+        ]
+      },
+      "alert-bg": {
+        "role": "tertiary",
+        "displayName": "Alert Wash",
+        "tonalRamp": [
+          "oklch(16% 0.022 15)",
+          "oklch(26% 0.029 15)",
+          "oklch(36% 0.036 15)",
+          "oklch(48% 0.045 15)",
+          "oklch(60% 0.046 15)",
+          "oklch(72% 0.038 15)",
+          "oklch(84% 0.029 15)",
+          "oklch(95% 0.021 15)"
+        ]
+      },
+      "alert-ink": {
+        "role": "tertiary",
+        "displayName": "Alert Ink",
+        "tonalRamp": [
+          "oklch(16% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(36% 0.000 0)",
+          "oklch(48% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Warning Amber",
+        "tonalRamp": [
+          "oklch(16% 0.080 65)",
+          "oklch(26% 0.105 65)",
+          "oklch(36% 0.131 65)",
+          "oklch(48% 0.162 65)",
+          "oklch(60% 0.167 65)",
+          "oklch(72% 0.136 65)",
+          "oklch(84% 0.105 65)",
+          "oklch(95% 0.077 65)"
+        ]
+      },
+      "warn-bg": {
+        "role": "tertiary",
+        "displayName": "Warning Wash",
+        "tonalRamp": [
+          "oklch(16% 0.018 65)",
+          "oklch(26% 0.023 65)",
+          "oklch(36% 0.029 65)",
+          "oklch(48% 0.036 65)",
+          "oklch(60% 0.037 65)",
+          "oklch(72% 0.030 65)",
+          "oklch(84% 0.023 65)",
+          "oklch(95% 0.017 65)"
+        ]
+      },
+      "warn-ink": {
+        "role": "tertiary",
+        "displayName": "Warning Ink",
+        "tonalRamp": [
+          "oklch(16% 0.018 65)",
+          "oklch(26% 0.023 65)",
+          "oklch(36% 0.029 65)",
+          "oklch(48% 0.036 65)",
+          "oklch(60% 0.037 65)",
+          "oklch(72% 0.030 65)",
+          "oklch(84% 0.023 65)",
+          "oklch(95% 0.017 65)"
+        ]
+      },
+      "card-stock": {
+        "role": "neutral",
+        "displayName": "Card Stock (print only)",
+        "tonalRamp": [
+          "oklch(16% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(36% 0.000 0)",
+          "oklch(48% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "card-muted": {
+        "role": "neutral",
+        "displayName": "Card Muted (print only)",
+        "tonalRamp": [
+          "oklch(16% 0.013 265)",
+          "oklch(26% 0.018 265)",
+          "oklch(36% 0.022 265)",
+          "oklch(48% 0.027 265)",
+          "oklch(60% 0.028 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.018 265)",
+          "oklch(95% 0.013 265)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Flap Display",
+        "purpose": "Split-flap headline words, verdict codes and counters."
+      },
+      "headline": {
+        "displayName": "Band Headline",
+        "purpose": "Landing band headings, max 20ch; studio page titles."
+      },
+      "title": {
+        "displayName": "Sign Title",
+        "purpose": "Section heads, item titles, tour headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI and reading text, tabular numerals."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Landing hero lead paragraph, Signage Grey."
+      },
+      "label": {
+        "displayName": "Signage Label",
+        "purpose": "Uppercase labels, column heads, buttons and tabs."
+      },
+      "mono": {
+        "displayName": "Code",
+        "purpose": "Hashes, addresses, PINs, recovery codes only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hanging-sign",
+        "value": "0 40px 80px -40px rgba(0, 0, 0, 0.8)",
+        "purpose": "Whole modules: board, studio gate, screenshot frames, dialogs."
+      },
+      {
+        "name": "sign-glow",
+        "value": "0 6px 22px -8px rgba(255, 212, 0, 0.55)",
+        "purpose": "Primary button hover only."
+      },
+      {
+        "name": "flap-seam",
+        "value": "inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.04)",
+        "purpose": "Every split-flap cell."
+      },
+      {
+        "name": "card-on-desk",
+        "value": "0 18px 40px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35)",
+        "purpose": "Printed card preview; removed in print."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgba(255, 212, 0, 0.22)",
+        "purpose": "Input focus, with a yellow border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Flap flips, arrow nudge, row wash, toggles."
+      },
+      {
+        "name": "flap-flip",
+        "value": "260ms, perspective(300px) rotateX(-88deg) to flat, 28ms stagger per changed cell",
+        "purpose": "Signature state change; instant swap under reduced motion."
+      },
+      {
+        "name": "alert-wash",
+        "value": "1.4s from rgba(255, 69, 58, 0.55)",
+        "purpose": "A board row or Radar row entering an alert state."
+      },
+      {
+        "name": "control",
+        "value": "120-160ms ease-out",
+        "purpose": "Hover, border and focus feedback on buttons and fields."
+      },
+      {
+        "name": "step-timer",
+        "value": "scaleX 0 to 1, linear, one demo beat",
+        "purpose": "Functional progress bar on the active demo step; the only ambient motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column",
+        "value": "480px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "820px"
+      },
+      {
+        "name": "board-compact",
+        "value": "1080px"
+      },
+      {
+        "name": "kpi-2up",
+        "value": "1099px"
+      },
+      {
+        "name": "issue-stack",
+        "value": "1259px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gate Sign Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every primary action: yellow plate, black condensed caps, arrow glyph.",
+      "html": "<button class=\"ds-btn\">Open Issuer Studio <svg class=\"ds-arr\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M2 8h11M9 3.5 13.5 8 9 12.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid #FFD400; border-radius: 6px; background: #FFD400; color: #0B0F1A; font: 700 17px/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background: #FFE14D; border-color: #FFE14D; box-shadow: 0 6px 22px -8px rgba(255,212,0,0.55); } .ds-btn:active { transform: translateY(1px); box-shadow: none; } .ds-btn:focus-visible { outline: 2px solid #FFD400; outline-offset: 3px; } .ds-arr { transition: transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover .ds-arr { transform: translateX(3px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a gate sign.",
+      "html": "<button class=\"ds-btn-ghost\">Watch the clone trap</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid #34405C; border-radius: 6px; background: transparent; color: #F2F2EE; font: 700 17px/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: background-color 140ms ease-out, border-color 140ms ease-out; } .ds-btn-ghost:hover { background: #182033; border-color: #A9B2C6; } .ds-btn-ghost:focus-visible { outline: 2px solid #FFD400; outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Condensed caps label over a dark field; yellow focus.",
+      "html": "<label class=\"ds-label\">Serial<input class=\"ds-input\" placeholder=\"ETCH-0001\"></label>",
+      "css": ".ds-label { display: block; font: 600 13px 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B2C6; } .ds-input { display: block; width: 100%; margin-top: 7px; min-height: 48px; padding: 11px 14px; border: 1px solid #34405C; border-radius: 6px; background: #111726; color: #F2F2EE; font: 500 16px 'Barlow', sans-serif; letter-spacing: 0; text-transform: none; caret-color: #FFD400; transition: border-color 120ms ease-out, box-shadow 120ms ease-out; } .ds-input:hover { border-color: #4A5878; } .ds-input:focus-visible { outline: none; border-color: #FFD400; box-shadow: 0 0 0 3px rgba(255,212,0,0.22); } .ds-input::placeholder { color: #8690A6; }"
+    },
+    {
+      "name": "Verdict Tags",
+      "kind": "chip",
+      "refersTo": "tag-ok",
+      "description": "Solid state plates, each with its own glyph.",
+      "html": "<span class=\"ds-tag ds-ok\"><svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\"><path d=\"M3 8.5l3.2 3L13 4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Claimed</span> <span class=\"ds-tag ds-crit\"><svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\"><path d=\"M8 1.5L15 14H1z\" fill=\"currentColor\"/><path d=\"M8 6v3.6M8 11.4v.4\" stroke=\"#FF453A\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>Clone alert</span> <span class=\"ds-tag ds-warn\"><svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M8 4.5V8l2.5 1.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>Expired</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; border-radius: 4px; font: 700 13.5px/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; } .ds-ok { background: #1FD17A; color: #062012; } .ds-crit { background: #FF453A; color: #FFFFFF; } .ds-warn { background: #FF9F0A; color: #1A1000; }"
+    },
+    {
+      "name": "Split-flap Display",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "One cell per character; sign, alert and ok variants; changed cells flip in.",
+      "html": "<span class=\"ds-flap\"><span class=\"ds-w\"><span class=\"ds-fc\">#</span><span class=\"ds-fc\">1</span><span class=\"ds-fc\">0</span><span class=\"ds-fc\">0</span></span></span> <span class=\"ds-flap ds-alert\"><span class=\"ds-w\"><span class=\"ds-fc\">C</span><span class=\"ds-fc\">L</span><span class=\"ds-fc\">O</span><span class=\"ds-fc\">N</span><span class=\"ds-fc\">E</span></span></span>",
+      "css": ".ds-flap { display: inline-flex; flex-wrap: wrap; gap: 0.12em 0.36em; font: 800 40px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; } .ds-w { display: inline-flex; gap: 0.06em; } .ds-fc { position: relative; display: inline-grid; place-items: center; min-width: 0.64em; height: 1.16em; padding: 0 0.05em; border-radius: 0.08em; background: linear-gradient(#1B2234 0 50%, #20283B 50% 100%); color: #F2F2EE; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04); animation: ds-flip 260ms cubic-bezier(0.16,1,0.3,1) both; } .ds-fc::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: rgba(0,0,0,0.55); } .ds-alert .ds-fc { background: linear-gradient(#FF453A 0 50%, #EE3A30 50% 100%); color: #fff; } .ds-flap:hover .ds-fc { animation: none; } @keyframes ds-flip { 0% { transform: perspective(300px) rotateX(-88deg); filter: brightness(1.6); } 100% { transform: none; filter: none; } } @media (prefers-reduced-motion: reduce) { .ds-fc { animation: none; } }"
+    },
+    {
+      "name": "Board Module",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Seam-divided rows in a 14px panel; alert row washes red.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-board-head\">Passport control</div><div class=\"ds-row\"><span>ETCH-0007</span><span>Silver cuff</span><span class=\"ds-ok-t\">Claimed</span></div><div class=\"ds-row ds-row-alert\"><span>ETCH-0007</span><span>Silver cuff</span><span class=\"ds-alert-t\">Clone alert</span></div></div>",
+      "css": ".ds-board { overflow: hidden; border: 1px solid #263049; border-radius: 14px; background: #111726; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.8); color: #F2F2EE; font: 500 15px 'Barlow', sans-serif; } .ds-board-head { padding: 18px 24px; background: #0B0F1A; border-bottom: 1px solid #263049; font: 800 26px 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #FFD400; } .ds-row { display: grid; grid-template-columns: 140px 1fr 120px; gap: 18px; align-items: center; min-height: 66px; padding: 0 24px; border-top: 1px solid #263049; transition: background-color 400ms cubic-bezier(0.16,1,0.3,1); } .ds-row:hover { background: #151D2F; } .ds-row-alert { background: #2E1216; } .ds-ok-t { color: #1FD17A; font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; } .ds-alert-t { color: #FF7A72; font: 700 15px 'Barlow Condensed', sans-serif; text-transform: uppercase; }"
+    },
+    {
+      "name": "Studio Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Condensed caps tabs; active is yellow with a bottom bar.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Issue</button><button class=\"ds-tab\">Radar <span class=\"ds-count\">2</span></button></nav>",
+      "css": ".ds-tabs { display: flex; gap: 4px; min-height: 64px; padding: 0 12px; background: #0B0F1A; border-bottom: 1px solid #263049; } .ds-tab { position: relative; display: inline-flex; align-items: center; gap: 9px; padding: 0 16px; border: 0; background: transparent; color: #A9B2C6; cursor: pointer; font: 700 17px 'Barlow Condensed', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; } .ds-tab:hover { color: #F2F2EE; } .ds-tab:focus-visible { outline: 2px solid #FFD400; outline-offset: -2px; } .ds-tab[aria-selected='true'] { color: #FFD400; } .ds-tab[aria-selected='true']::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #FFD400; } .ds-count { min-width: 22px; padding: 2px 6px; border-radius: 4px; background: #FF453A; color: #fff; font-size: 13px; letter-spacing: 0; text-align: center; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Passport Control Board",
+    "overview": "Etch is contemporary airport signage, not a retro pastiche: a near-black blue glass ground, white flap type, and one signage yellow that marks every way forward. Every passport is a row on a departure board. Rows sit in board modules separated by thin seams; headlines, verdict codes and counters are set on split-flap character cells that flip when state changes. The look is bold and dark by choice; restrained paper polish was rejected, and the earlier cream archival dossier is gone.\n\nDensity follows the surface. The landing page is wide and loud (flap headlines, a live board, a static yellow sign strip); Issuer Studio and Radar are dense operator screens of tables, KPI flap counters and form panels; Passport and Claim are single 480px columns built for one thumb outdoors. All four share one ground, one accent, one condensed grotesk for signage and one plain grotesk for reading.\n\nThe only colours besides yellow are verdict states (cleared green, alert red, warning amber), and each always arrives with its own glyph and code. The one light object in the system is the printed 85 × 120 mm card, which lives on white stock.",
+    "keyCharacteristics": [
+      "Near-black blue glass ground with tonal panels, seams instead of shadows inside a module.",
+      "Signage yellow as the single wayfinding colour for actions, active states and highlights.",
+      "Split-flap cells for headline words, verdict codes and counters; CSS 3D flip on change, instant swap under reduced motion.",
+      "Barlow Condensed in uppercase for every sign, label and button; Barlow for reading; JetBrains Mono only for codes, hashes and PINs.",
+      "Verdict state = glyph + code + colour, never colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The One Sign Rule",
+        "body": "Yellow is the only non-verdict colour. If something is clickable-forward, active or selected, it is yellow; nothing else is.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict-Only Rule",
+        "body": "Green, red and amber appear only to report a state. Each carries its glyph (check, triangle, clock, void, dot) and, where a code exists, its verdict code.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signage Caps Rule",
+        "body": "Every label, button, tab and column head is Barlow Condensed in uppercase with positive tracking. Reading text is never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "JetBrains Mono appears only where a value is a code: hash, address, PIN, recovery code, chain metadata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Seam Not Shadow Rule",
+        "body": "Rows, cells and table lines are separated by 1px seams. Shadows belong to whole modules, never to rows or controls at rest.",
+        "section": "elevation"
+      },
+      {
+        "name": "The State Wash Rule",
+        "body": "A state card announces itself with a 160deg gradient from its state wash into the panel (unclaimed yellow #262107, claimed ok-bg, alert #3A1418) plus a matching tinted border. Rows on the board use a flat alert-bg; a new alert fades in from rgba(255,69,58,0.55).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every primary action on a yellow gate-sign button with sign-ink type and the arrow glyph.",
+      "Do carry verdicts as glyph + code + colour, every time, on every surface.",
+      "Do set codes, counters and headline words on split-flap cells, and flip only the cells that changed.",
+      "Do separate rows and cells with 1px seams (#263049) and keep shadows for whole modules.",
+      "Do keep the printed card light (white stock, yellow band, black footer, QR at least 38mm with its quiet zone) and the passport build to the Barlow Condensed face only.",
+      "Do honour reduced motion: flips, washes and the step timer all stop.",
+      "Do link every verdict to its evidence: a solid 1.5px Dim Grey leader line from the verdict flap to a mono `tx 0x…` line under the status tag."
+    ],
+    "donts": [
+      "Don't introduce a second accent; yellow is the only wayfinding colour.",
+      "Don't use green, red or amber for decoration, emphasis or category labels.",
+      "Don't set white text on yellow.",
+      "Don't use JetBrains Mono for labels or headings.",
+      "Don't add motion beyond flap flips, the alert row wash, control feedback and the functional demo step timer bar; no marquees or tickers.",
+      "Don't return to cream paper, serif archival type, or glass-card gradient heroes."
+    ]
+  }
+}

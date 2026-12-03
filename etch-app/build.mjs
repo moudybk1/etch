@@ -28,9 +28,9 @@ for (const [name, extra] of Object.entries(PAGES)) {
   })
   const js = out.outputFiles[0].text.replaceAll('</script', '<\\/script')
   let css = ['base', ...extra, name].map((f) => read(`web/${f}.css`)).join('\n')
-  // The passport ships to DeWEB under a 150 KB budget: it leaves Courier Prime out (~38 KB) and its
-  // mono labels fall back to the phone's own monospace, the next font in --font-mono.
-  if (name === 'passport') css = css.replace(/^@font-face \{ font-family: 'Courier Prime'.*\n/gm, '')
+  // The passport ships to DeWEB under a 150 KB budget: it keeps only the @font-face lines marked /*P*/,
+  // and its codes fall back to the phone's own monospace, the next font in --font-mono.
+  if (name === 'passport') css = css.replace(/^@font-face .*\n/gm, (line) => (line.includes('/*P*/') ? line : ''))
   const page = read(`web/${name}.html`).replace('/*CSS*/', () => css).replace('/*JS*/', () => js)
     .replace(/\/\*F:([^*]+)\*\//g, font).replace('/*QR*/', specimenQr)
   writeFileSync(`${root}dist/${name}.html`, page)

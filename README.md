@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-This starts a local chain and serves the landing page at `http://localhost:3210`. Studio is at `/studio`: choose **Use local dev wallet**, register a brand, issue a passport, open it, then claim it with the PIN on the card.
+This starts a local chain and serves the landing page at `http://localhost:3210`. Every page is in English and Bahasa Indonesia: the EN / ID switch in the top bar, defaulting to the browser's language (`?lang=id` forces Indonesian). Studio is at `/studio`: choose **Use local dev wallet**, register a brand, issue a passport, open it, then claim it with the PIN on the card.
 
 ```bash
 npm test            # Foundry (9 tests, all 64 circuit vectors), netlist 64/64, 12-step API e2e

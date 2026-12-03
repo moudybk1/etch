@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-id-title="Etch — Gateway klaim &amp; jual lagi tanpa gas">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,54 +8,54 @@
 </head>
 <body>
   <main class="shell">
-    <header class="top-bar ink">
+    <header class="top-bar">
       <span class="wordmark">ETCH</span>
-      <span>Gasless claim gateway</span>
+      <span class="top-right"><span data-id="Gateway klaim">Claim gateway</span><div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="id" lang="id">ID</button></div></span>
     </header>
-    <div class="sub-bar ink">
-      <span>RELAYER BRIDGE TO X LAYER</span>
-      <span>0 GAS · 0 WALLET</span>
+    <div class="sub-bar">
+      <span data-id="Relayer tanpa gas ke X Layer">Gasless relayer to X Layer</span>
+      <span data-id="Tanpa wallet · tanpa gas">No wallet · no gas</span>
     </div>
 
-    <section class="item-ref ink" id="itemRef" aria-live="polite"><div class="mono-k">Reading X Layer…</div></section>
+    <section class="item-ref" id="itemRef" aria-live="polite"><div class="mono-k" data-id="Membaca X Layer…">Reading X Layer…</div></section>
 
     <div id="flow">
-      <div class="tabs" role="tablist" aria-label="What do you want to do?">
-        <button class="tab-btn" id="tabClaim" role="tab" aria-selected="true" aria-controls="panelClaim">First claim (PIN)</button>
-        <button class="tab-btn" id="tabTransfer" role="tab" aria-selected="false" aria-controls="panelTransfer">Resale transfer</button>
+      <div class="tabs" role="tablist" aria-label="What do you want to do?" data-id-aria="Apa yang ingin Anda lakukan?">
+        <button class="tab-btn" id="tabClaim" role="tab" aria-selected="true" aria-controls="panelClaim" data-id="Klaim pertama (PIN)">First claim (PIN)</button>
+        <button class="tab-btn" id="tabTransfer" role="tab" aria-selected="false" aria-controls="panelTransfer" data-id="Pengalihan jual lagi">Resale transfer</button>
       </div>
 
       <section class="body">
         <form id="panelClaim" role="tabpanel" aria-labelledby="tabClaim" autocomplete="off">
           <div id="claimNote" class="notice warn hidden"></div>
           <div class="field">
-            <label for="claimPin">PIN from the back of your card</label>
+            <label for="claimPin" data-id="PIN dari bagian belakang kartu">PIN from the back of your card</label>
             <input id="claimPin" class="pin-input" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="claimPinHint" required />
-            <p class="hint" id="claimPinHint">8 characters under the scratch-off seal. It never contains 0, 1, I or O.</p>
+            <p class="hint" id="claimPinHint" data-id="8 karakter di bawah segel gosok. Tidak pernah berisi 0, 1, I, atau O.">8 characters under the scratch-off seal. It never contains 0, 1, I or O.</p>
           </div>
           <div class="field">
-            <label for="claimAlias">Owner name to display · optional</label>
-            <input id="claimAlias" maxlength="40" placeholder="e.g. A. Wijaya" autocomplete="off" aria-describedby="claimAliasHint" />
-            <p class="hint" id="claimAliasHint">Shown publicly on the passport.</p>
+            <label for="claimAlias" data-id="Nama pemilik yang ditampilkan · opsional">Owner name to display · optional</label>
+            <input id="claimAlias" maxlength="40" placeholder="e.g. A. Wijaya" data-id-ph="mis. A. Wijaya" autocomplete="off" aria-describedby="claimAliasHint" />
+            <p class="hint" id="claimAliasHint" data-id="Tampil publik di paspor.">Shown publicly on the passport.</p>
           </div>
-          <button class="btn block lg" id="claimBtn" type="submit">Claim ownership</button>
-          <p class="btn-note">Free. No wallet, no app. Recorded on X Layer in a few seconds.</p>
+          <button class="btn block lg" id="claimBtn" type="submit" data-id="Klaim kepemilikan">Claim ownership</button>
+          <p class="btn-note" data-id="Gratis. Tanpa wallet, tanpa aplikasi. Tercatat di X Layer dalam beberapa detik.">Free. No wallet, no app. Recorded on X Layer in a few seconds.</p>
           <div id="claimResult" class="notice hidden" role="alert"></div>
         </form>
 
         <form id="panelTransfer" class="hidden" role="tabpanel" aria-labelledby="tabTransfer" autocomplete="off">
           <div id="transferNote" class="notice warn hidden"></div>
           <div class="field">
-            <label for="oldSecret">Current owner's Recovery Code</label>
+            <label for="oldSecret" data-id="Recovery Code pemilik saat ini">Current owner's Recovery Code</label>
             <input id="oldSecret" class="code-input" placeholder="ET-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="oldSecretHint" required />
-            <p class="hint" id="oldSecretHint">The seller enters the code they saved when they claimed. It stops working once the transfer completes.</p>
+            <p class="hint" id="oldSecretHint" data-id="Penjual memasukkan kode yang disimpannya saat klaim. Kode ini tidak berlaku lagi setelah pengalihan selesai.">The seller enters the code they saved when they claimed. It stops working once the transfer completes.</p>
           </div>
           <div class="field">
-            <label for="newAlias">New owner name to display · optional</label>
-            <input id="newAlias" maxlength="40" placeholder="e.g. D. Santoso" autocomplete="off" />
+            <label for="newAlias" data-id="Nama pemilik baru yang ditampilkan · opsional">New owner name to display · optional</label>
+            <input id="newAlias" maxlength="40" placeholder="e.g. D. Santoso" data-id-ph="mis. D. Santoso" autocomplete="off" />
           </div>
-          <button class="btn block lg" id="transferBtn" type="submit">Transfer ownership</button>
-          <p class="btn-note">Free. The new owner receives a fresh Recovery Code.</p>
+          <button class="btn block lg" id="transferBtn" type="submit" data-id="Alihkan kepemilikan">Transfer ownership</button>
+          <p class="btn-note" data-id="Gratis. Pemilik baru menerima Recovery Code baru.">Free. The new owner receives a fresh Recovery Code.</p>
           <div id="transferResult" class="notice hidden" role="alert"></div>
         </form>
       </section>
@@ -64,7 +64,7 @@
     <div id="done" class="hidden" tabindex="-1"></div>
 
     <section class="body" style="padding-top: 0;">
-      <a id="returnLink" class="btn outline block return" href="#">← Return to passport</a>
+      <a id="returnLink" class="btn outline block return" href="#" data-id="Kembali ke paspor">Back to passport</a>
     </section>
   </main>
   <script>window.__ETCH__=/*ETCH_CFG*/null</script>

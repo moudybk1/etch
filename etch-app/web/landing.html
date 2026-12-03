@@ -1,110 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-id-title="Etch — Pemalsu menyalin QR. Etch menangkap salinan.">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Etch — Immortal proof of origin for physical goods</title>
-  <meta name="description" content="A product passport that lives on X Layer: a QR that never 404s, a sealed PIN that claims ownership once, and an alert when someone copies it." />
+  <meta name="theme-color" content="#0B0F1A" />
+  <title>Etch — Fakes copy the QR. Etch catches the copy.</title>
+  <meta name="description" content="A product passport that lives on X Layer: a QR that never 404s, a sealed PIN that claims ownership once, and an on-chain alert when someone copies it." />
   <style>/*CSS*/</style>
 </head>
 <body>
   <header class="lp-top">
     <a class="wordmark" href="/" aria-label="Etch home">ETCH</a>
-    <nav class="lp-nav" aria-label="Sections">
-      <a href="#app">The app</a>
-      <a href="#circuit">The circuit</a>
-      <a href="#how">How it works</a>
+    <nav class="lp-nav" aria-label="Sections" data-id-aria="Bagian">
+      <a href="#board" data-id="Papan live">Live board</a>
+      <a href="#circuit" data-id="Sirkuit">The circuit</a>
+      <a href="#how" data-id="Cara kerja">How it works</a>
+      <a href="#survives" data-id="Jika Etch tutup">If Etch disappears</a>
     </nav>
-    <a class="btn sm paper" href="/studio">Open the app</a>
+    <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="id" lang="id">ID</button></div>
+    <a class="btn sm" href="/studio"><span data-id="Buka Issuer Studio">Open Issuer Studio</span> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </header>
 
   <main>
-    <!-- First viewport: the mechanism, playing by itself -->
+    <!-- First viewport: the headline on flaps, then the live board doing the work -->
     <section class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <h1 class="display"><span class="ln">Fakes copy the QR.</span> <span class="ln hit">Etch catches the copy.</span></h1>
-          <p class="lead">
-            Immortal proof of origin for physical goods. Every piece gets a passport on X Layer with
-            no server to keep alive, no wallet to install and no link to rot.
+      <div class="wrap">
+        <h1 class="hero-h">
+          <span class="flap" data-flap data-id="Pemalsu menyalin QR.">Fakes copy the QR.</span>
+          <span class="flap sign" data-flap data-id="Etch menangkap salinan.">Etch catches the copy.</span>
+        </h1>
+        <div class="hero-row">
+          <p class="lead" data-id="Setiap karya tangan mendapat paspor di X Layer. Pembeli memeriksanya dengan kamera ponsel, mengklaimnya sekali dengan PIN tersegel, dan setiap QR salinan yang mencoba lagi tertangkap on-chain.">
+            Every handmade piece gets a passport on X Layer. Buyers verify it with a phone camera, claim it
+            once with a sealed PIN, and every copied QR that tries again is caught on-chain.
           </p>
           <div class="hero-cta">
-            <a class="btn paper lg" href="/studio">Open the app <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-            <button class="btn ghost lg" type="button" id="replay">Watch a clone get caught</button>
+            <a class="btn lg" href="/studio"><span data-id="Buka Issuer Studio">Open Issuer Studio</span> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <button class="btn ghost lg" type="button" id="replay" data-id="Lihat clone trap">Watch the clone trap</button>
           </div>
         </div>
+      </div>
 
-        <div class="specimen" id="specimen">
-        <div class="stage">
-          <div class="pcard-wrap">
-            <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
-            <div class="pcard">
-              <div>
-                <div class="pcard-header"><span class="pcard-wordmark" style="letter-spacing: 0.28em;">ETCH</span><span>ARCHIVAL CERTIFICATE</span></div>
-                <div class="pcard-brand">ATELIER PERAK NUSANTARA · KOTAGEDE, YOGYAKARTA</div>
-                <div class="pcard-title">Hand-Forged 925 Sterling Filigree Signet Ring</div>
-              </div>
-              <div>
-                <div class="qr-zone" role="img" aria-label="Specimen QR code">/*QR*/</div>
-                <div class="qr-caption">Point native camera to verify origin<br/>No app download · No crypto wallet required</div>
-              </div>
-              <div class="pcard-footer"><span>NO. KTG-SLV-2026-0042</span><span>SPECIMEN</span></div>
-            </div>
+      <div class="wrap">
+        <div class="board" id="board" aria-labelledby="boardTitle">
+          <div class="board-head">
+            <h2 class="board-title" id="boardTitle" data-id="Kontrol paspor">Passport control</h2>
+            <span class="board-meta"><span class="live-dot" aria-hidden="true"></span><span id="boardClock">Live</span> · X Layer · <span data-id="data contoh">sample data</span></span>
           </div>
-
-          <div class="phone" id="heroPhone" aria-live="polite">
-            <div class="phone-top"><span class="wordmark">ETCH</span><span>X LAYER · SHA-256</span></div>
-            <div class="stamp" id="heroStamp"></div>
-            <dl class="phone-ledger">
-              <div><dt>Current owner</dt><dd id="heroOwner"></dd></div>
-              <div><dt>Failed claim attempts</dt><dd id="heroFails"></dd></div>
-              <div><dt>Brand radar</dt><dd id="heroRadar"></dd></div>
-            </dl>
+          <div class="board-cols" aria-hidden="true">
+            <span data-id="Waktu">Time</span><span>Serial</span><span data-id="Barang">Item</span><span data-id="Pemilik">Owner</span><span>Verdict</span><span>Status</span>
           </div>
-        </div>
-
-        <ol class="steps" aria-label="Clone trap demonstration">
-            <li><button type="button" data-step="0" aria-pressed="true"><span class="n">1</span>Buyer scans the card</button></li>
-            <li><button type="button" data-step="1" aria-pressed="false"><span class="n">2</span>Buyer claims with the sealed PIN</button></li>
-            <li><button type="button" data-step="2" aria-pressed="false"><span class="n">3</span>A copy of the QR tries to claim</button></li>
-          </ol>
-          <p class="plate">
-            Specimen card, 85 × 120 mm. The verdict is computed in your browser by the same six-bit
-            logic as the on-chain circuit; names and serial are sample data.
-          </p>
+          <ol class="board-rows" id="boardRows"></ol>
+          <div class="board-foot">
+            <ol class="steps" aria-label="Clone trap demonstration" data-id-aria="Demonstrasi clone trap">
+              <li><button type="button" data-step="0" aria-pressed="true"><span class="n">1</span><span data-id="Pembeli memindai kartu">Buyer scans the card</span></button></li>
+              <li><button type="button" data-step="1" aria-pressed="false"><span class="n">2</span><span data-id="Pembeli klaim dengan PIN tersegel">Buyer claims with the sealed PIN</span></button></li>
+              <li><button type="button" data-step="2" aria-pressed="false"><span class="n">3</span><span data-id="QR salinan mencoba klaim">A copied QR tries to claim</span></button></li>
+            </ol>
+            <div class="bits" id="demoBits" aria-label="Circuit input bits for the highlighted row"></div>
+          </div>
+          <p class="board-say" id="boardSay" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
     <p class="ticker">
-      <span class="ticker-run">
-        <span class="set"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span><span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span>
-        <span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span><span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span>
-      </span>
+      <span data-id="Tanpa biaya hosting">No hosting bill</span><i aria-hidden="true"></i><span data-id="Pembeli tanpa wallet">No wallet for buyers</span><i aria-hidden="true"></i><span data-id="Pembeli tanpa gas">No gas for buyers</span><i aria-hidden="true"></i><span data-id="Tanpa 404">No 404</span>
     </p>
 
-    <!-- Register of failures -->
+    <!-- Three failures, as a board -->
     <section class="band" id="fails">
-      <div class="wrap split">
-        <h2 class="display h2">Three ways a certificate of authenticity fails.</h2>
-        <div class="register" role="table" aria-label="How certificates fail and what Etch does instead">
+      <div class="wrap">
+        <h2 class="h2" data-id="Tiga cara sertifikat keaslian gagal hari ini.">Three ways a certificate of authenticity fails today.</h2>
+        <div class="register" role="table" aria-label="How certificates fail and what Etch does instead" data-id-aria="Bagaimana sertifikat gagal dan apa yang dilakukan Etch">
           <div class="reg-head" role="row">
-            <span role="columnheader">Failure</span><span role="columnheader">What happens today</span><span role="columnheader">With Etch</span>
+            <span role="columnheader" data-id="Kegagalan">Failure</span><span role="columnheader" data-id="Yang terjadi sekarang">What happens today</span><span role="columnheader" data-id="Dengan Etch">With Etch</span>
           </div>
           <div class="reg-row" role="row">
-            <h3 role="cell">Link rot</h3>
-            <p role="cell" data-k="Today">The QR points at a website. The certificate dies the day the brand, or its software vendor, stops paying for hosting.</p>
-            <p role="cell" data-k="With Etch">The passport page is stored on X Layer DeWEB and its photographs on TapeRelay. There is no hosting bill to lapse.</p>
+            <h3 role="cell" data-id="Link mati">Link rot</h3>
+            <p role="cell" data-k="Today" data-id="QR mengarah ke sebuah situs. Sertifikat ikut mati begitu brand, atau vendor software-nya, berhenti membayar hosting.">The QR points at a website. The certificate dies the day the brand, or its software vendor, stops paying for hosting.</p>
+            <p role="cell" data-k="With Etch" data-id="Halaman paspor tersimpan di X Layer DeWEB dan fotonya di TapeRelay. Tidak ada tagihan hosting yang bisa menunggak.">The passport page is stored on X Layer DeWEB and its photographs on TapeRelay. There is no hosting bill to lapse.</p>
           </div>
           <div class="reg-row" role="row">
-            <h3 role="cell">Copied QR</h3>
-            <p role="cell" data-k="Today">One genuine code is photographed and printed onto a thousand fakes. Every one of them scans as real.</p>
-            <p role="cell" data-k="With Etch">A sealed PIN claims ownership once. A second attempt is recorded on-chain as a clone alert and the brand is told.</p>
+            <h3 role="cell" data-id="QR disalin">Copied QR</h3>
+            <p role="cell" data-k="Today" data-id="Satu kode asli difoto lalu dicetak ke seribu barang palsu. Semuanya terbaca asli saat dipindai.">One genuine code is photographed and printed onto a thousand fakes. Every one of them scans as real.</p>
+            <p role="cell" data-k="With Etch" data-id="PIN tersegel hanya bisa mengklaim kepemilikan sekali. Percobaan kedua tercatat on-chain sebagai clone alert dan brand langsung diberi tahu.">A sealed PIN claims ownership once. A second attempt is recorded on-chain as a clone alert and the brand is told.</p>
           </div>
           <div class="reg-row" role="row">
-            <h3 role="cell">Wallet friction</h3>
-            <p role="cell" data-k="Today">Buyers are asked for an app, a seed phrase and gas tokens before they can check whether a ring is real.</p>
-            <p role="cell" data-k="With Etch">A phone camera, then eight characters from the card. No wallet, no account, no fee.</p>
+            <h3 role="cell" data-id="Repot wallet">Wallet friction</h3>
+            <p role="cell" data-k="Today" data-id="Pembeli diminta memasang aplikasi, menyimpan seed phrase, dan membeli token gas hanya untuk mengecek apakah sebuah cincin asli.">Buyers are asked for an app, a seed phrase and gas tokens before they can check whether a ring is real.</p>
+            <p role="cell" data-k="With Etch" data-id="Cukup kamera ponsel, lalu delapan karakter dari kartu. Tanpa wallet, tanpa akun, tanpa biaya.">A phone camera, then eight characters from the card. No wallet, no account, no fee.</p>
           </div>
         </div>
       </div>
@@ -113,46 +98,33 @@
     <!-- The app, shown -->
     <section class="band" id="app">
       <div class="wrap">
-        <h2 class="display h2">What is waiting inside the app.</h2>
+        <h2 class="h2" data-id="Apa yang brand dapatkan di dalam aplikasi.">What brands get inside the app.</h2>
         <div class="tour">
           <article class="tour-row">
             <div class="tour-copy">
-              <h3>Issue a certificate and print it.</h3>
-              <p>Describe the piece, add photographs and mint. Studio lays out the 85 × 120 mm card for you: the QR on the front, the one-time PIN on the back, ready for a scratch-off seal.</p>
-              <a class="btn" href="/studio">Open Issuer Studio <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+              <h3 data-id="Terbitkan paspor, cetak kartunya.">Issue a passport, print its card.</h3>
+              <p data-id="Deskripsikan barangnya, tambahkan foto, lalu mint. Studio menyusun kartu 85 × 120 mm: QR di depan, PIN sekali pakai di belakang, siap ditutup segel gosok.">Describe the piece, add photographs and mint. Studio lays out the 85 × 120 mm card: the QR on the front, the one-time PIN on the back, ready for a scratch-off seal.</p>
+              <a class="btn" href="/studio"><span data-id="Buka Issuer Studio">Open Issuer Studio</span> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
-            <div class="shot shot-studio" role="img" aria-label="Illustration of Issuer Studio: a short form beside the printable card back with its sealed PIN">
-              <div class="shot-bar"><span>Issuer Studio</span><span>Sample data</span></div>
+            <div class="shot" role="img" aria-label="Issuer Studio: a short form beside the printable card with its live QR" data-id-aria="Issuer Studio: formulir singkat di samping kartu cetak dengan QR live">
+              <div class="shot-bar"><span class="wordmark">ETCH</span><span data-id="Issuer Studio · data contoh">Issuer Studio · sample data</span></div>
               <div class="shot-body">
                 <div class="mock-form">
-                  <div class="mock-field"><span>Title</span><b>Hand-Forged 925 Sterling Filigree Signet Ring</b></div>
-                  <div class="mock-field"><span>Material &amp; weight</span><b>925 Sterling Silver · 14.2 gr</b></div>
-                  <div class="mock-field"><span>Serial number</span><b class="mono">KTG-SLV-2026-0042</b></div>
-                  <div class="mock-btn">Mint passport on X Layer</div>
+                  <div class="mock-field"><span data-id="Judul">Title</span><b>Hand-Forged 925 Sterling Filigree Signet Ring</b></div>
+                  <div class="mock-field"><span data-id="Bahan &amp; berat">Material &amp; weight</span><b>925 Sterling Silver · 14.2 g</b></div>
+                  <div class="mock-field"><span data-id="Nomor seri">Serial number</span><b class="mono">KTG-SLV-2026-0042</b></div>
+                  <div class="mock-btn" data-id="Mint paspor di X Layer">Mint passport on X Layer</div>
                 </div>
                 <div class="pcard-wrap">
-                  <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
                   <div class="pcard">
-                    <div>
-                      <div class="pcard-header"><span>PROVENANCE RECORD</span><span>EDITION 01 / 10</span></div>
-                      <div class="back-grid">
-                        <div class="back-cell"><div class="bk">Serial Number</div><div class="bv">KTG-SLV-2026-0042</div></div>
-                        <div class="back-cell"><div class="bk">Material</div><div class="bv">925 STERLING SILVER</div></div>
-                        <div class="back-cell"><div class="bk">Date Forged</div><div class="bv">02 DEC 2026</div></div>
-                        <div class="back-cell"><div class="bk">Warranty</div><div class="bv">24 MONTHS</div></div>
-                      </div>
-                      <div class="pin-seal-wrap">
-                        <div class="pin-seal-label">One-Time Ownership Claim PIN</div>
-                        <div class="pin-scratch-box sealed">Scratch to reveal</div>
-                        <div class="pin-sub">Cover with 45×15mm scratch-off seal</div>
-                      </div>
-                      <ol class="steps-list">
-                        <li>Scan the front QR with your phone camera.</li>
-                        <li>Reveal the PIN above and tap <strong>Claim Ownership (0 Gas)</strong>.</li>
-                        <li>Save your Recovery Code for resale. Copied QRs trigger a Clone Alert.</li>
-                      </ol>
+                    <div class="pcard-band"><span class="pcard-mark">ETCH</span><span data-id="Paspor produk">Product passport</span></div>
+                    <div class="pcard-main">
+                      <div class="pcard-brand">Atelier Perak Nusantara · Kotagede</div>
+                      <div class="pcard-title">Hand-Forged 925 Sterling Filigree Signet Ring</div>
+                      <div class="qr-zone" aria-hidden="true">/*QR*/</div>
+                      <div class="qr-caption" data-id="Pindai dengan kamera ponsel · tanpa aplikasi, tanpa wallet">Scan with your phone camera · no app, no wallet</div>
                     </div>
-                    <div class="pcard-footer"><span>CIRCUIT: ETCHVERIFYGATE</span><span>VERIFIED ON X LAYER</span></div>
+                    <div class="pcard-footer"><span>KTG-SLV-2026-0042</span><span>X LAYER</span></div>
                   </div>
                 </div>
               </div>
@@ -161,18 +133,22 @@
 
           <article class="tour-row flip">
             <div class="tour-copy">
-              <h3>See a copy the moment it is tried.</h3>
-              <p>Scans, claims and failed PINs appear in Radar as they happen. A duplicate claim or a third wrong PIN is flagged critical, and you can void that certificate on the spot.</p>
-              <a class="btn" href="/studio">Open Radar <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+              <h3 data-id="Lihat salinan saat itu juga dicoba.">See a copy the moment it is tried.</h3>
+              <p data-id="Pemindaian, klaim, dan PIN salah masuk ke Radar saat itu juga. Klaim ganda atau PIN salah ketiga ditandai kritis, dan Anda bisa membatalkan sertifikat itu di tempat.">Scans, claims and failed PINs land on Radar as they happen. A duplicate claim or a third wrong PIN is flagged critical, and you can void that certificate on the spot.</p>
+              <a class="btn" href="/studio"><span data-id="Buka Radar">Open Radar</span> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
-            <div class="shot shot-radar" role="img" aria-label="Illustration of the anti-counterfeit radar: a live event table with a clone alert at the top">
-              <div class="shot-bar"><span>Anti-counterfeit radar</span><span>Sample data</span></div>
+            <div class="shot" role="img" aria-label="Anti-counterfeit Radar: counters and a live event list with a clone alert at the top" data-id-aria="Radar anti-pemalsuan: penghitung dan daftar kejadian live dengan clone alert di atas">
+              <div class="shot-bar"><span class="wordmark">ETCH</span><span data-id="Radar · data contoh">Radar · sample data</span></div>
+              <div class="mock-kpis">
+                <div><span data-id="Diterbitkan">Issued</span><b class="flap"><span class="w"><span class="fc">4</span><span class="fc">8</span></span></b></div>
+                <div><span data-id="Diklaim">Claimed</span><b class="flap"><span class="w"><span class="fc">3</span><span class="fc">1</span></span></b></div>
+                <div class="crit"><span>Clone alerts</span><b class="flap alert"><span class="w"><span class="fc">0</span><span class="fc">2</span></span></b></div>
+              </div>
               <table class="mock-table">
-                <tr class="crit"><td class="mono">14:02:11</td><td><span class="tag tag-crit">Clone alert · duplicate claim</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#100</td></tr>
-                <tr><td class="mono">14:01:48</td><td><span class="tag tag-ok">Ownership claimed</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#011</td></tr>
-                <tr><td class="mono">13:58:20</td><td><span class="tag tag-info">Passport scanned</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#001</td></tr>
-                <tr><td class="mono">13:41:05</td><td><span class="tag tag-warn">Wrong PIN entered</span></td><td class="mono">KTG-LTH-2026-0007</td><td class="mono">#001</td></tr>
-                <tr><td class="mono">13:40:37</td><td><span class="tag tag-info">Passport scanned</span></td><td class="mono">KTG-LTH-2026-0007</td><td class="mono">#001</td></tr>
+                <tr class="crit"><td class="mono">14:02:11</td><td><span class="tag tag-crit">Clone alert</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#100</td></tr>
+                <tr><td class="mono">14:01:48</td><td><span class="tag tag-ok" data-id="Diklaim">Claimed</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#011</td></tr>
+                <tr><td class="mono">13:58:20</td><td><span class="tag tag-info" data-id="Dipindai">Scanned</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#001</td></tr>
+                <tr><td class="mono">13:41:05</td><td><span class="tag tag-warn" data-id="PIN salah">Wrong PIN</span></td><td class="mono">KTG-LTH-2026-0007</td><td class="mono">#001</td></tr>
               </table>
             </div>
           </article>
@@ -181,35 +157,37 @@
     </section>
 
     <!-- The circuit, interactive -->
-    <section class="band inset" id="circuit">
+    <section class="band circuit-band" id="circuit">
       <div class="wrap">
         <div class="circuit-head">
-          <h2 class="display h2">Six facts go in. One verdict comes out.</h2>
-          <p class="lead">
-            EtchVerifyGate is a deterministic TapeOut circuit. The rules that decide whether an item is genuine,
-            claimed or cloned are fixed in that circuit, not in Etch's servers. Flip the inputs and read the verdict.
+          <h2 class="h2" data-id="Enam fakta masuk. Satu verdict keluar.">Six facts go in. One verdict comes out.</h2>
+          <p class="lead" data-id="EtchVerifyGate adalah sirkuit TapeOut 20 gerbang di X Layer. Asli, sudah diklaim, atau salinan: semuanya diputuskan oleh sirkuit itu di setiap klaim, bukan oleh server Etch. Ubah inputnya dan baca verdict-nya.">
+            EtchVerifyGate is a 20-gate TapeOut circuit on X Layer. Whether an item is genuine, claimed or cloned is
+            decided by that circuit inside every claim, not by Etch's servers. Flip the inputs and read the verdict.
           </p>
         </div>
         <div class="circuit">
           <fieldset class="inputs">
-            <legend>Input bits</legend>
-            <label><input type="checkbox" data-bit="0" checked /><span class="sw"></span><span class="bit">E</span>A record exists on X Layer</label>
-            <label><input type="checkbox" data-bit="1" checked /><span class="sw"></span><span class="bit">N</span>Not revoked by the brand</label>
-            <label><input type="checkbox" data-bit="2" /><span class="sw"></span><span class="bit">C</span>Ownership already claimed</label>
-            <label><input type="checkbox" data-bit="3" /><span class="sw"></span><span class="bit">P</span>A PIN claim is being submitted</label>
-            <label><input type="checkbox" data-bit="4" /><span class="sw"></span><span class="bit">A</span>Three wrong PINs on record</label>
-            <label><input type="checkbox" data-bit="5" checked /><span class="sw"></span><span class="bit">W</span>Still within warranty</label>
+            <legend class="mono-k" data-id="Bit input">Input bits</legend>
+            <label><input type="checkbox" data-bit="0" checked /><span class="bit">E</span><span class="txt" data-id="Catatan ada di X Layer">A record exists on X Layer</span></label>
+            <label><input type="checkbox" data-bit="1" checked /><span class="bit">N</span><span class="txt" data-id="Tidak dibatalkan brand">Not revoked by the brand</span></label>
+            <label><input type="checkbox" data-bit="2" /><span class="bit">C</span><span class="txt" data-id="Kepemilikan sudah diklaim">Ownership already claimed</span></label>
+            <label><input type="checkbox" data-bit="3" /><span class="bit">P</span><span class="txt" data-id="Klaim PIN sedang dikirim">A PIN claim is being submitted</span></label>
+            <label><input type="checkbox" data-bit="4" /><span class="bit">A</span><span class="txt" data-id="Tiga PIN salah tercatat">Three wrong PINs on record</span></label>
+            <label><input type="checkbox" data-bit="5" checked /><span class="bit">W</span><span class="txt" data-id="Masih dalam garansi">Still within warranty</span></label>
           </fieldset>
 
-          <div class="wire" aria-hidden="true">
-            <span id="wireIn">100011</span>
-            <span class="gate-box">EtchVerifyGate</span>
-            <span id="wireOut">001</span>
-          </div>
-
           <div class="outputs" aria-live="polite">
-            <div class="stamp" id="gateStamp"></div>
-            <ol class="verdicts" id="verdictList" aria-label="All eight verdicts"></ol>
+            <div class="wire" aria-hidden="true">
+              <span class="mono" id="wireIn">100011</span>
+              <span class="gate-box">EtchVerifyGate</span>
+              <span class="mono" id="wireOut">001</span>
+            </div>
+            <div class="verdict-out" id="gateOut">
+              <span class="flap" id="gateCode"></span>
+              <div><b id="gateName"></b><p id="gateNote"></p></div>
+            </div>
+            <ol class="verdicts" id="verdictList" aria-label="All eight verdicts" data-id-aria="Kedelapan verdict"></ol>
           </div>
         </div>
       </div>
@@ -218,37 +196,37 @@
     <!-- Sequence: the order is the information -->
     <section class="band" id="how">
       <div class="wrap">
-        <h2 class="display h2">From workbench to second owner.</h2>
+        <h2 class="h2" data-id="Dari meja perajin ke pemilik kedua.">From workbench to second owner.</h2>
         <ol class="sequence">
-          <li><span class="who">Brand</span><h3>Issue</h3><p>Describe the piece, add photographs, mint. The PIN is generated in the brand's browser; only a salted hash goes on-chain.</p></li>
-          <li><span class="who">Brand</span><h3>Print</h3><p>Print the 85 × 120 mm card: QR on the front, PIN under a scratch-off seal on the back.</p></li>
-          <li><span class="who">Buyer</span><h3>Scan</h3><p>Point a phone camera at the card. The passport reads X Layer directly and checks every photograph against its SHA-256.</p></li>
-          <li><span class="who">Buyer</span><h3>Claim</h3><p>Scratch, type the PIN, own it. A Recovery Code is generated on the buyer's phone. Etch never sees it.</p></li>
-          <li><span class="who">Next owner</span><h3>Transfer</h3><p>On resale the seller's Recovery Code hands ownership over, and the provenance ledger gains a line.</p></li>
+          <li><h3><span class="gate">Gate 1</span><span data-id="Terbitkan">Issue</span></h3><span class="who">Brand</span><p data-id="Deskripsikan barangnya, tambahkan foto, mint. PIN dibuat di browser brand; hanya hash bergaram yang masuk ke on-chain.">Describe the piece, add photographs, mint. The PIN is generated in the brand's browser; only a salted hash goes on-chain.</p></li>
+          <li><h3><span class="gate">Gate 2</span><span data-id="Cetak">Print</span></h3><span class="who">Brand</span><p data-id="Cetak kartu 85 × 120 mm: QR di depan, PIN di bawah segel gosok di belakang.">Print the 85 × 120 mm card: QR on the front, PIN under a scratch-off seal on the back.</p></li>
+          <li><h3><span class="gate">Gate 3</span><span data-id="Pindai">Scan</span></h3><span class="who" data-id="Pembeli">Buyer</span><p data-id="Arahkan kamera ponsel ke kartu. Paspor membaca X Layer langsung dan mencocokkan setiap foto dengan SHA-256-nya.">Point a phone camera at the card. The passport reads X Layer directly and checks every photograph against its SHA-256.</p></li>
+          <li><h3><span class="gate">Gate 4</span><span data-id="Klaim">Claim</span></h3><span class="who" data-id="Pembeli">Buyer</span><p data-id="Gosok, ketik PIN, dan barang itu milik Anda. Recovery Code dibuat di ponsel pembeli. Etch tidak pernah melihatnya.">Scratch, type the PIN, own it. A Recovery Code is generated on the buyer's phone. Etch never sees it.</p></li>
+          <li><h3><span class="gate">Gate 5</span><span data-id="Alihkan">Transfer</span></h3><span class="who" data-id="Pemilik berikutnya">Next owner</span><p data-id="Saat dijual lagi, Recovery Code penjual menyerahkan kepemilikan, dan riwayat kepemilikan bertambah satu baris.">On resale the seller's Recovery Code hands ownership over, and the provenance ledger gains a line.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- Survivability -->
     <section class="band" id="survives">
-      <div class="wrap split">
-        <h2 class="display h2">What still works if Etch disappears.</h2>
+      <div class="wrap">
+        <h2 class="h2" data-id="Yang tetap berjalan jika Etch tutup.">What still works if Etch disappears.</h2>
         <div class="survive">
-          <div>
-            <h3>Keeps working</h3>
+          <div class="keeps">
+            <h3><span class="tag tag-ok" data-id="Tetap berjalan">Keeps working</span></h3>
             <ul>
-              <li><strong>Scanning the QR.</strong> The passport page is on X Layer DeWEB, verified by its SHA-256.</li>
-              <li><strong>The photographs and clips.</strong> Served from TapeRelay in hash-checked chunks.</li>
-              <li><strong>The verdict.</strong> Anyone can evaluate the circuit; it needs no Etch server.</li>
-              <li><strong>Ownership and provenance.</strong> Held in the registry contract on X Layer.</li>
+              <li data-id-html="&lt;strong&gt;Memindai QR.&lt;/strong&gt; Halaman paspor ada di X Layer DeWEB, diverifikasi dengan SHA-256-nya."><strong>Scanning the QR.</strong> The passport page is on X Layer DeWEB, verified by its SHA-256.</li>
+              <li data-id-html="&lt;strong&gt;Foto dan klip.&lt;/strong&gt; Disajikan dari TapeRelay dalam potongan yang dicek hash-nya."><strong>The photographs and clips.</strong> Served from TapeRelay in hash-checked chunks.</li>
+              <li data-id-html="&lt;strong&gt;Verdict.&lt;/strong&gt; Siapa pun bisa mengevaluasi sirkuitnya; tidak perlu server Etch."><strong>The verdict.</strong> Anyone can evaluate the circuit; it needs no Etch server.</li>
+              <li data-id-html="&lt;strong&gt;Kepemilikan dan riwayatnya.&lt;/strong&gt; Tersimpan di kontrak registry di X Layer."><strong>Ownership and provenance.</strong> Held in the registry contract on X Layer.</li>
             </ul>
           </div>
           <div class="stops">
-            <h3>Stops</h3>
+            <h3><span class="tag tag-info" data-id="Berhenti">Stops</span></h3>
             <ul>
-              <li><strong>Gasless claims and transfers.</strong> They go through Etch's relayer.</li>
-              <li><strong>Issuer Studio.</strong> Minting new passports from this site.</li>
-              <li><strong>Live radar alerts.</strong> Clone events stay on-chain, but nobody pushes them to you.</li>
+              <li data-id-html="&lt;strong&gt;Klaim dan transfer tanpa gas.&lt;/strong&gt; Keduanya lewat relayer Etch."><strong>Gasless claims and transfers.</strong> They go through Etch's relayer.</li>
+              <li data-id-html="&lt;strong&gt;Issuer Studio.&lt;/strong&gt; Mint paspor baru dari situs ini."><strong>Issuer Studio.</strong> Minting new passports from this site.</li>
+              <li data-id-html="&lt;strong&gt;Notifikasi Radar live.&lt;/strong&gt; Kejadian clone tetap tercatat on-chain, tapi tidak ada yang mengirimkannya ke Anda."><strong>Live Radar alerts.</strong> Clone events stay on-chain, but nobody pushes them to you.</li>
             </ul>
           </div>
         </div>
@@ -258,20 +236,22 @@
     <!-- Close -->
     <section class="close">
       <div class="wrap close-in">
-        <h2 class="display">Issue your first passport.</h2>
-        <div>
-          <a class="btn paper lg" href="/studio">Open the app <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <p>Holding a certificate card already? Point your phone camera at its QR. No app needed.</p>
+        <h2 class="close-h"><span class="flap sign" data-flap data-id="Terbitkan paspor pertama Anda.">Issue your first passport.</span></h2>
+        <div class="close-cta">
+          <a class="btn lg" href="/studio"><span data-id="Buka Issuer Studio">Open Issuer Studio</span> <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p data-id="Sudah memegang kartu sertifikat? Arahkan kamera ponsel ke QR-nya. Tidak perlu aplikasi.">Holding a certificate card already? Point your phone camera at its QR. No app needed.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="lp-foot wrap">
-    <span class="wordmark">ETCH</span>
-    <span>Built for X Layer TapeOut Accelerate</span>
-    <span id="footProof"></span>
-    <a href="/studio">Issuer Studio</a>
+  <footer class="lp-foot">
+    <div class="wrap foot-in">
+      <span class="wordmark">ETCH</span>
+      <span data-id="Dibuat untuk X Layer TapeOut Accelerate">Built for X Layer TapeOut Accelerate</span>
+      <span id="footProof"></span>
+      <a href="/studio">Issuer Studio</a>
+    </div>
   </footer>
   <script>window.__ETCH__=/*ETCH_CFG*/null</script>
   <script>/*JS*/</script>
