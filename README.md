@@ -54,3 +54,7 @@ To be filled in after the mainnet deploy ([runbook](etch-app/README.md#run-again
 | Demo video | — |
 
 **For judges:** `JUDGE-TEST-01` (unclaimed, test PIN: —) and `JUDGE-CLONE-01` (already claimed, so it triggers the clone trap). Links will be added here.
+
+## License
+
+[MIT](LICENSE)
