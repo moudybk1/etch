@@ -1,0 +1,134 @@
+/* ============================================================================
+   Etch Design System — "Archival Provenance"
+   Swiss Horological Certificate & Museum Dossier Standard
+   Zero AI Slop: No dark neon, no glassmorphism, no pill bloat, no gradients.
+   ============================================================================ */
+
+:root {
+  /* --- SURFACE & PAPER --- */
+  --bg-archival: #F6F4EE;
+  --bg-card: #FDFCF9;
+  --bg-inset: #ECE8DF;
+
+  /* --- INK & HAIRLINES --- */
+  --ink-primary: #141412;
+  --ink-secondary: #57534E;
+  --ink-muted: #847E73;
+  --border-hairline: #D6D0C4;
+  --border-strong: #141412;
+
+  /* --- SEMANTIC CIRCUIT VERDICT TOKENS --- */
+  --verdict-verified-bg: #EAF4EE;
+  --verdict-verified-ink: #0F5132;
+  --verdict-verified-border: #198754;
+
+  --verdict-unclaimed-bg: #FDF6E3;
+  --verdict-unclaimed-ink: #7C4D00;
+  --verdict-unclaimed-border: #C48B17;
+
+  --verdict-alert-bg: #FCEAEA;
+  --verdict-alert-ink: #991B1B;
+  --verdict-alert-border: #DC2626;
+
+  --verdict-expired-bg: #F1F2EA;
+  --verdict-expired-ink: #3F4D2A;
+  --verdict-expired-border: #6B7B4E;
+
+  --verdict-unknown-bg: #EFECE6;
+  --verdict-unknown-ink: #44403C;
+  --verdict-unknown-border: #78716C;
+
+  /* --- TYPOGRAPHY (Zero external CDN required for DeWEB sandbox purity) --- */
+  --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'IBM Plex Mono', Menlo, Consolas, monospace;
+
+  /* --- GEOMETRY --- */
+  --radius-none: 0px;
+  --radius-sharp: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-archival);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.editorial-title {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+  color: var(--ink-primary);
+}
+
+.btn-archival {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  border: 1px solid var(--ink-primary);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.btn-archival:hover {
+  background: #2C2B28;
+}
+
+.btn-archival:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-archival-secondary {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-archival-secondary:hover {
+  background: var(--bg-inset);
+}

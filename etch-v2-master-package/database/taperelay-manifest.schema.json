@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://etch.app/schemas/taperelay-manifest-v1.json",
+  "title": "Etch TapeRelay Artifact Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "serialId",
+    "serialHash",
+    "brand",
+    "artifact",
+    "media"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "serialId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "serialHash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$"
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "location",
+        "wallet"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "wallet": {
+          "type": "string",
+          "pattern": "^0x[a-fA-F0-9]{40}$"
+        },
+        "containerAddress": {
+          "type": "string",
+          "pattern": "^0x[a-fA-F0-9]{40}$"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "title",
+        "edition",
+        "materials",
+        "manufacturedDate"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "weightGrams": {
+          "type": "number"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "artisan": {
+          "type": "string"
+        },
+        "manufacturedDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "archivalNote": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "mimeType",
+          "relayKey",
+          "byteLength",
+          "sha256"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "hero_macro",
+              "detail_hallmark",
+              "craftsmanship_clip",
+              "certificate_pdf"
+            ]
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "relayKey": {
+            "type": "string"
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "caption": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

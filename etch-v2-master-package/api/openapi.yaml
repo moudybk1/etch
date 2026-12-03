@@ -1,0 +1,145 @@
+openapi: 3.1.0
+info:
+  title: Etch API & Gasless Relayer
+  version: 1.0.0
+  description: >
+    Operational B2B Brand Radar API and Zero-Wallet Consumer Gasless Relayer for Etch
+    on X Layer Mainnet (Chain ID 196). Read-only verification lives permanently on X Layer DeWEB.
+servers:
+  - url: https://studio.etch.app/api/v1
+    description: Production Vercel Deployment
+  - url: http://localhost:3000/api/v1
+    description: Local Development
+paths:
+  /health:
+    get:
+      summary: System, RPC, and Relayer gas health check
+      responses:
+        '200':
+          description: Healthy service telemetry
+  /auth/nonce:
+    post:
+      summary: Issue single-use SIWE nonce for Brand Studio authentication
+      responses:
+        '200':
+          description: Nonce issued
+  /auth/verify:
+    post:
+      summary: Verify EIP-4361 SIWE signature and return Bearer JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, signature]
+              properties:
+                message: { type: string }
+                signature: { type: string }
+      responses:
+        '200':
+          description: Authenticated JWT returned
+        '401':
+          description: Invalid signature or expired nonce
+  /passports/claim:
+    post:
+      summary: Gasless first-time consumer ownership claim & Clone Trap detector
+      parameters:
+        - name: X-Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serialHash, pinRaw, newOwnerCommitment]
+              properties:
+                serialHash: { type: string, pattern: '^0x[a-fA-F0-9]{64}$' }
+                pinRaw: { type: string, example: '7K9M-2X4P' }
+                ownerDisplayLabel: { type: string, maxLength: 40, example: 'A. Wijaya' }
+                newOwnerCommitment: { type: string, pattern: '^0x[a-fA-F0-9]{64}$' }
+      responses:
+        '200':
+          description: Claim approved on X Layer (Verdict 3)
+        '403':
+          description: Wrong PIN or revoked passport
+        '404':
+          description: Passport not found
+        '409':
+          description: Clone Trap triggered — duplicate claim or brute-force locked (Verdict 4 or 5)
+        '429':
+          description: Relayer rate limit exceeded
+  /passports/transfer:
+    post:
+      summary: Gasless secondary-market resale ownership transfer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serialHash, currentTransferSecret, nextOwnerCommitment]
+              properties:
+                serialHash: { type: string, pattern: '^0x[a-fA-F0-9]{64}$' }
+                currentTransferSecret: { type: string, example: 'ET-94F2-K8B1-X3M7' }
+                nextOwnerCommitment: { type: string, pattern: '^0x[a-fA-F0-9]{64}$' }
+                nextOwnerDisplayLabel: { type: string, maxLength: 40, example: 'D. Santoso' }
+      responses:
+        '200':
+          description: Ownership transferred on X Layer
+        '403':
+          description: Invalid owner transfer secret
+  /radar/telemetry:
+    post:
+      summary: Fire-and-forget privacy-preserving scan beacon for Brand Radar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serialHash]
+              properties:
+                serialHash: { type: string }
+                clientSurface: { type: string, enum: [DEWEB_MOBILE, STUDIO_PREVIEW, CLAIM_GATEWAY] }
+                verdictObserved: { type: integer, minimum: 0, maximum: 7 }
+      responses:
+        '204':
+          description: Recorded
+  /brand/passports:
+    get:
+      summary: List indexed passports belonging to authenticated brand
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Brand passports returned
+  /brand/passports/index:
+    post:
+      summary: Index newly minted passport immediately after X Layer tx confirmation
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: Indexed successfully
+  /brand/radar:
+    get:
+      summary: Fetch real-time Brand Anti-Counterfeit Radar summary and alert feed
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: severity
+          in: query
+          schema: { type: string, enum: [INFO, WARNING, CRITICAL] }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50, maximum: 200 }
+      responses:
+        '200':
+          description: Radar KPIs and chronological alerts
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

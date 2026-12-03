@@ -1,0 +1,177 @@
+/* Shared by every page (build.mjs prepends this file). "Archival Provenance": flat paper surfaces
+   and hairline rules, set against fields of ink that carry each page's masthead and main action.
+   No gradients, shadows or rounded cards. */
+/* Self-hosted fonts; build.mjs swaps each F: placeholder for an inline data URI. */
+@font-face { font-family: 'Koh Santepheap'; src: url(/*F:koh-santepheap/koh-santepheap-latin-400-normal*/) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Koh Santepheap'; src: url(/*F:koh-santepheap/koh-santepheap-latin-700-normal*/) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(/*F:courier-prime/courier-prime-latin-400-normal*/) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(/*F:courier-prime/courier-prime-latin-700-normal*/) format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  --bg-archival: #F6F4EE;
+  --bg-card: #FDFCF9;
+  --bg-inset: #ECE8DF;
+  --ink-primary: #141412;
+  --ink-secondary: #57534E;
+  --ink-muted: #6B665C; /* was #847E73 (3.9:1 on paper): too faint for 10px labels */
+  --border-hairline: #D6D0C4;
+  --border-strong: #141412;
+
+  --v-verified-bg: #EAF4EE; --v-verified-ink: #0F5132; --v-verified-bdr: #198754;
+  --v-warn-bg: #FDF6E3; --v-warn-ink: #7C4D00; --v-warn-bdr: #C48B17;
+  --v-alert-bg: #FCEAEA; --v-alert-ink: #991B1B; --v-alert-bdr: #DC2626;
+  --v-expired-bg: #F1F2EA; --v-expired-ink: #3F4D2A; --v-expired-bdr: #6B7B4E;
+  --v-unknown-bg: #EFECE6; --v-unknown-ink: #44403C; --v-unknown-bdr: #78716C;
+
+  /* ink grounds: mastheads, the card stage, the action band */
+  --on-ink: #F6F4EE;
+  --on-ink-2: #C9C3B6;
+  --ink-line: #3D3B36;
+  --hit: #F26B5E; /* the alert red, lifted for an ink ground */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-editorial: 'Koh Santepheap', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-ui: 'Koh Santepheap', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #B8B1A3 var(--bg-archival); }
+body {
+  margin: 0;
+  background: var(--bg-archival);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ink-primary); color: var(--bg-card); }
+:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+h1, h2 { text-wrap: balance; }
+.hidden { display: none !important; }
+
+/* Anything set on ink: secondary text is tinted from the paper, and the browser's own surfaces follow */
+.ink { background: var(--ink-primary); color: var(--on-ink); }
+.ink .mono-k, .ink .hint, .ink label, .ink .opt { color: var(--on-ink-2); }
+.ink :focus-visible { outline-color: var(--on-ink); }
+.ink ::selection { background: var(--on-ink); color: var(--ink-primary); }
+.ink :is(input, textarea)::selection, .ink .notice::selection, .ink .notice ::selection { background: var(--ink-primary); color: var(--bg-card); }
+
+.wordmark { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.26em; }
+.mono-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hash { text-transform: none; letter-spacing: 0; }
+
+/* Fields */
+label, .field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+input, select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  background: var(--bg-card);
+  font-family: var(--font-ui);
+  font-size: 16px; /* 16px stops iOS zooming the page on focus */
+  color: var(--ink-primary);
+  caret-color: var(--ink-primary);
+}
+input:hover, select:hover, textarea:hover { border-color: var(--ink-muted); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--border-strong); box-shadow: inset 0 0 0 1px var(--border-strong); }
+input:disabled, select:disabled, textarea:disabled { background: var(--bg-archival); color: var(--ink-secondary); border-color: var(--border-hairline); }
+input::placeholder, textarea::placeholder { color: var(--ink-muted); opacity: 1; }
+textarea { resize: vertical; min-height: 72px; }
+.hint { text-wrap: pretty; margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-secondary); }
+
+/* Buttons: one shape, three weights */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  background: var(--ink-primary);
+  color: var(--bg-card);
+  border: 1px solid var(--ink-primary);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.btn:hover { background: #2E2D29; }
+.btn:active { background: #000; }
+.btn.block { display: flex; width: 100%; }
+.btn.outline { background: transparent; color: var(--ink-primary); }
+.btn.outline:hover { background: var(--bg-inset); }
+.btn.sm { min-height: 32px; padding: 0 10px; font-size: 11px; letter-spacing: 0.08em; border-color: var(--border-hairline); }
+.btn.sm:hover { border-color: var(--border-strong); }
+.btn.danger { background: var(--v-alert-ink); border-color: var(--v-alert-ink); color: #fff; }
+.btn.danger:hover { background: #7F1D1D; }
+.btn.outline.danger { background: transparent; color: var(--v-alert-ink); border-color: var(--border-hairline); }
+.btn.outline.danger:hover { background: var(--v-alert-bg); border-color: var(--v-alert-bdr); }
+.btn.lg { min-height: 56px; padding: 0 26px; font-size: 12.5px; }
+.btn.paper { background: var(--bg-card); color: var(--ink-primary); border-color: var(--bg-card); }
+.btn.paper:hover { background: #E4DFD3; border-color: #E4DFD3; }
+.btn.ghost { background: transparent; color: var(--on-ink); border-color: #6B665C; }
+.btn.ghost:hover { background: #24231F; border-color: var(--on-ink); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+
+/* Notices: progress, success, warning, failure */
+.notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-archival);
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.notice.ok { background: var(--v-verified-bg); border-color: var(--v-verified-bdr); color: var(--v-verified-ink); }
+.notice.warn { background: var(--v-warn-bg); border-color: var(--v-warn-bdr); color: var(--v-warn-ink); }
+.notice.alert, .notice.error { background: var(--v-alert-bg); border-color: var(--v-alert-bdr); color: var(--v-alert-ink); }
+.notice-title { display: block; font-weight: 600; margin-bottom: 2px; }
+.notice-meta { margin-top: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; opacity: 0.85; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag-info { background: var(--bg-inset); color: var(--ink-secondary); border-color: var(--border-hairline); }
+.tag-ok { background: var(--v-verified-bg); color: var(--v-verified-ink); border-color: var(--v-verified-bdr); }
+.tag-warn { background: var(--v-warn-bg); color: var(--v-warn-ink); border-color: var(--v-warn-bdr); }
+.tag-crit { background: var(--v-alert-bg); color: var(--v-alert-ink); border-color: var(--v-alert-bdr); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch — Immortal proof of origin for physical goods</title>
+  <meta name="description" content="A product passport that lives on X Layer: a QR that never 404s, a sealed PIN that claims ownership once, and an alert when someone copies it." />
+  <style>/*CSS*/</style>
+</head>
+<body>
+  <header class="lp-top">
+    <a class="wordmark" href="/" aria-label="Etch home">ETCH</a>
+    <nav class="lp-nav" aria-label="Sections">
+      <a href="#app">The app</a>
+      <a href="#circuit">The circuit</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="btn sm paper" href="/studio">Open the app</a>
+  </header>
+
+  <main>
+    <!-- First viewport: the mechanism, playing by itself -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1 class="display"><span class="ln">Fakes copy the QR.</span> <span class="ln hit">Etch catches the copy.</span></h1>
+          <p class="lead">
+            Immortal proof of origin for physical goods. Every piece gets a passport on X Layer with
+            no server to keep alive, no wallet to install and no link to rot.
+          </p>
+          <div class="hero-cta">
+            <a class="btn paper lg" href="/studio">Open the app <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <button class="btn ghost lg" type="button" id="replay">Watch a clone get caught</button>
+          </div>
+        </div>
+
+        <div class="specimen" id="specimen">
+        <div class="stage">
+          <div class="pcard-wrap">
+            <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+            <div class="pcard">
+              <div>
+                <div class="pcard-header"><span class="pcard-wordmark" style="letter-spacing: 0.28em;">ETCH</span><span>ARCHIVAL CERTIFICATE</span></div>
+                <div class="pcard-brand">ATELIER PERAK NUSANTARA · KOTAGEDE, YOGYAKARTA</div>
+                <div class="pcard-title">Hand-Forged 925 Sterling Filigree Signet Ring</div>
+              </div>
+              <div>
+                <div class="qr-zone" role="img" aria-label="Specimen QR code">/*QR*/</div>
+                <div class="qr-caption">Point native camera to verify origin<br/>No app download · No crypto wallet required</div>
+              </div>
+              <div class="pcard-footer"><span>NO. KTG-SLV-2026-0042</span><span>SPECIMEN</span></div>
+            </div>
+          </div>
+
+          <div class="phone" id="heroPhone" aria-live="polite">
+            <div class="phone-top"><span class="wordmark">ETCH</span><span>X LAYER · SHA-256</span></div>
+            <div class="stamp" id="heroStamp"></div>
+            <dl class="phone-ledger">
+              <div><dt>Current owner</dt><dd id="heroOwner"></dd></div>
+              <div><dt>Failed claim attempts</dt><dd id="heroFails"></dd></div>
+              <div><dt>Brand radar</dt><dd id="heroRadar"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <ol class="steps" aria-label="Clone trap demonstration">
+            <li><button type="button" data-step="0" aria-pressed="true"><span class="n">1</span>Buyer scans the card</button></li>
+            <li><button type="button" data-step="1" aria-pressed="false"><span class="n">2</span>Buyer claims with the sealed PIN</button></li>
+            <li><button type="button" data-step="2" aria-pressed="false"><span class="n">3</span>A copy of the QR tries to claim</button></li>
+          </ol>
+          <p class="plate">
+            Specimen card, 85 × 120 mm. The verdict is computed in your browser by the same six-bit
+            logic as the on-chain circuit; names and serial are sample data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="ticker">
+      <span class="ticker-run">
+        <span class="set"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span><span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span>
+        <span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span><span class="set" aria-hidden="true"><span>Zero server</span><i></i><span>Zero wallet</span><i></i><span>Zero 404</span><i></i></span>
+      </span>
+    </p>
+
+    <!-- Register of failures -->
+    <section class="band" id="fails">
+      <div class="wrap split">
+        <h2 class="display h2">Three ways a certificate of authenticity fails.</h2>
+        <div class="register" role="table" aria-label="How certificates fail and what Etch does instead">
+          <div class="reg-head" role="row">
+            <span role="columnheader">Failure</span><span role="columnheader">What happens today</span><span role="columnheader">With Etch</span>
+          </div>
+          <div class="reg-row" role="row">
+            <h3 role="cell">Link rot</h3>
+            <p role="cell" data-k="Today">The QR points at a website. The certificate dies the day the brand, or its software vendor, stops paying for hosting.</p>
+            <p role="cell" data-k="With Etch">The passport page is stored on X Layer DeWEB and its photographs on TapeRelay. There is no hosting bill to lapse.</p>
+          </div>
+          <div class="reg-row" role="row">
+            <h3 role="cell">Copied QR</h3>
+            <p role="cell" data-k="Today">One genuine code is photographed and printed onto a thousand fakes. Every one of them scans as real.</p>
+            <p role="cell" data-k="With Etch">A sealed PIN claims ownership once. A second attempt is recorded on-chain as a clone alert and the brand is told.</p>
+          </div>
+          <div class="reg-row" role="row">
+            <h3 role="cell">Wallet friction</h3>
+            <p role="cell" data-k="Today">Buyers are asked for an app, a seed phrase and gas tokens before they can check whether a ring is real.</p>
+            <p role="cell" data-k="With Etch">A phone camera, then eight characters from the card. No wallet, no account, no fee.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The app, shown -->
+    <section class="band" id="app">
+      <div class="wrap">
+        <h2 class="display h2">What is waiting inside the app.</h2>
+        <div class="tour">
+          <article class="tour-row">
+            <div class="tour-copy">
+              <h3>Issue a certificate and print it.</h3>
+              <p>Describe the piece, add photographs and mint. Studio lays out the 85 × 120 mm card for you: the QR on the front, the one-time PIN on the back, ready for a scratch-off seal.</p>
+              <a class="btn" href="/studio">Open Issuer Studio <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            </div>
+            <div class="shot shot-studio" role="img" aria-label="Illustration of Issuer Studio: a short form beside the printable card back with its sealed PIN">
+              <div class="shot-bar"><span>Issuer Studio</span><span>Sample data</span></div>
+              <div class="shot-body">
+                <div class="mock-form">
+                  <div class="mock-field"><span>Title</span><b>Hand-Forged 925 Sterling Filigree Signet Ring</b></div>
+                  <div class="mock-field"><span>Material &amp; weight</span><b>925 Sterling Silver · 14.2 gr</b></div>
+                  <div class="mock-field"><span>Serial number</span><b class="mono">KTG-SLV-2026-0042</b></div>
+                  <div class="mock-btn">Mint passport on X Layer</div>
+                </div>
+                <div class="pcard-wrap">
+                  <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+                  <div class="pcard">
+                    <div>
+                      <div class="pcard-header"><span>PROVENANCE RECORD</span><span>EDITION 01 / 10</span></div>
+                      <div class="back-grid">
+                        <div class="back-cell"><div class="bk">Serial Number</div><div class="bv">KTG-SLV-2026-0042</div></div>
+                        <div class="back-cell"><div class="bk">Material</div><div class="bv">925 STERLING SILVER</div></div>
+                        <div class="back-cell"><div class="bk">Date Forged</div><div class="bv">02 DEC 2026</div></div>
+                        <div class="back-cell"><div class="bk">Warranty</div><div class="bv">24 MONTHS</div></div>
+                      </div>
+                      <div class="pin-seal-wrap">
+                        <div class="pin-seal-label">One-Time Ownership Claim PIN</div>
+                        <div class="pin-scratch-box sealed">Scratch to reveal</div>
+                        <div class="pin-sub">Cover with 45×15mm scratch-off seal</div>
+                      </div>
+                      <ol class="steps-list">
+                        <li>Scan the front QR with your phone camera.</li>
+                        <li>Reveal the PIN above and tap <strong>Claim Ownership (0 Gas)</strong>.</li>
+                        <li>Save your Recovery Code for resale. Copied QRs trigger a Clone Alert.</li>
+                      </ol>
+                    </div>
+                    <div class="pcard-footer"><span>CIRCUIT: ETCHVERIFYGATE</span><span>VERIFIED ON X LAYER</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-row flip">
+            <div class="tour-copy">
+              <h3>See a copy the moment it is tried.</h3>
+              <p>Scans, claims and failed PINs appear in Radar as they happen. A duplicate claim or a third wrong PIN is flagged critical, and you can void that certificate on the spot.</p>
+              <a class="btn" href="/studio">Open Radar <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            </div>
+            <div class="shot shot-radar" role="img" aria-label="Illustration of the anti-counterfeit radar: a live event table with a clone alert at the top">
+              <div class="shot-bar"><span>Anti-counterfeit radar</span><span>Sample data</span></div>
+              <table class="mock-table">
+                <tr class="crit"><td class="mono">14:02:11</td><td><span class="tag tag-crit">Clone alert · duplicate claim</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#100</td></tr>
+                <tr><td class="mono">14:01:48</td><td><span class="tag tag-ok">Ownership claimed</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#011</td></tr>
+                <tr><td class="mono">13:58:20</td><td><span class="tag tag-info">Passport scanned</span></td><td class="mono">KTG-SLV-2026-0042</td><td class="mono">#001</td></tr>
+                <tr><td class="mono">13:41:05</td><td><span class="tag tag-warn">Wrong PIN entered</span></td><td class="mono">KTG-LTH-2026-0007</td><td class="mono">#001</td></tr>
+                <tr><td class="mono">13:40:37</td><td><span class="tag tag-info">Passport scanned</span></td><td class="mono">KTG-LTH-2026-0007</td><td class="mono">#001</td></tr>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The circuit, interactive -->
+    <section class="band inset" id="circuit">
+      <div class="wrap">
+        <div class="circuit-head">
+          <h2 class="display h2">Six facts go in. One verdict comes out.</h2>
+          <p class="lead">
+            EtchVerifyGate is a deterministic TapeOut circuit. The rules that decide whether an item is genuine,
+            claimed or cloned are fixed in that circuit, not in Etch's servers. Flip the inputs and read the verdict.
+          </p>
+        </div>
+        <div class="circuit">
+          <fieldset class="inputs">
+            <legend>Input bits</legend>
+            <label><input type="checkbox" data-bit="0" checked /><span class="sw"></span><span class="bit">E</span>A record exists on X Layer</label>
+            <label><input type="checkbox" data-bit="1" checked /><span class="sw"></span><span class="bit">N</span>Not revoked by the brand</label>
+            <label><input type="checkbox" data-bit="2" /><span class="sw"></span><span class="bit">C</span>Ownership already claimed</label>
+            <label><input type="checkbox" data-bit="3" /><span class="sw"></span><span class="bit">P</span>A PIN claim is being submitted</label>
+            <label><input type="checkbox" data-bit="4" /><span class="sw"></span><span class="bit">A</span>Three wrong PINs on record</label>
+            <label><input type="checkbox" data-bit="5" checked /><span class="sw"></span><span class="bit">W</span>Still within warranty</label>
+          </fieldset>
+
+          <div class="wire" aria-hidden="true">
+            <span id="wireIn">100011</span>
+            <span class="gate-box">EtchVerifyGate</span>
+            <span id="wireOut">001</span>
+          </div>
+
+          <div class="outputs" aria-live="polite">
+            <div class="stamp" id="gateStamp"></div>
+            <ol class="verdicts" id="verdictList" aria-label="All eight verdicts"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sequence: the order is the information -->
+    <section class="band" id="how">
+      <div class="wrap">
+        <h2 class="display h2">From workbench to second owner.</h2>
+        <ol class="sequence">
+          <li><span class="who">Brand</span><h3>Issue</h3><p>Describe the piece, add photographs, mint. The PIN is generated in the brand's browser; only a salted hash goes on-chain.</p></li>
+          <li><span class="who">Brand</span><h3>Print</h3><p>Print the 85 × 120 mm card: QR on the front, PIN under a scratch-off seal on the back.</p></li>
+          <li><span class="who">Buyer</span><h3>Scan</h3><p>Point a phone camera at the card. The passport reads X Layer directly and checks every photograph against its SHA-256.</p></li>
+          <li><span class="who">Buyer</span><h3>Claim</h3><p>Scratch, type the PIN, own it. A Recovery Code is generated on the buyer's phone. Etch never sees it.</p></li>
+          <li><span class="who">Next owner</span><h3>Transfer</h3><p>On resale the seller's Recovery Code hands ownership over, and the provenance ledger gains a line.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Survivability -->
+    <section class="band" id="survives">
+      <div class="wrap split">
+        <h2 class="display h2">What still works if Etch disappears.</h2>
+        <div class="survive">
+          <div>
+            <h3>Keeps working</h3>
+            <ul>
+              <li><strong>Scanning the QR.</strong> The passport page is on X Layer DeWEB, verified by its SHA-256.</li>
+              <li><strong>The photographs and clips.</strong> Served from TapeRelay in hash-checked chunks.</li>
+              <li><strong>The verdict.</strong> Anyone can evaluate the circuit; it needs no Etch server.</li>
+              <li><strong>Ownership and provenance.</strong> Held in the registry contract on X Layer.</li>
+            </ul>
+          </div>
+          <div class="stops">
+            <h3>Stops</h3>
+            <ul>
+              <li><strong>Gasless claims and transfers.</strong> They go through Etch's relayer.</li>
+              <li><strong>Issuer Studio.</strong> Minting new passports from this site.</li>
+              <li><strong>Live radar alerts.</strong> Clone events stay on-chain, but nobody pushes them to you.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="close">
+      <div class="wrap close-in">
+        <h2 class="display">Issue your first passport.</h2>
+        <div>
+          <a class="btn paper lg" href="/studio">Open the app <svg class="arr" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <p>Holding a certificate card already? Point your phone camera at its QR. No app needed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-foot wrap">
+    <span class="wordmark">ETCH</span>
+    <span>Built for X Layer TapeOut Accelerate</span>
+    <span id="footProof"></span>
+    <a href="/studio">Issuer Studio</a>
+  </footer>
+  <script>window.__ETCH__=/*ETCH_CFG*/null</script>
+  <script>/*JS*/</script>
+</body>
+</html>

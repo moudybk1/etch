@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch — Issuer Studio &amp; Brand Anti-Counterfeit Radar (studio.etch.app)</title>
+  <style>
+    :root {
+      --bg-archival: #F6F4EE;
+      --bg-card: #FDFCF9;
+      --bg-inset: #ECE8DF;
+      --ink-primary: #141412;
+      --ink-secondary: #57534E;
+      --ink-muted: #847E73;
+      --border-hairline: #D6D0C4;
+      --border-strong: #141412;
+      --v-verified-bg: #EAF4EE; --v-verified-ink: #0F5132; --v-verified-bdr: #198754;
+      --v-warn-bg: #FDF6E3; --v-warn-ink: #7C4D00; --v-warn-bdr: #C48B17;
+      --v-alert-bg: #FCEAEA; --v-alert-ink: #991B1B; --v-alert-bdr: #DC2626;
+      --font-editorial: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-archival);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Top Archival Navigation Bar */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0 28px;
+      height: 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-left { display: flex; align-items: center; gap: 20px; }
+    .wordmark {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+    }
+    .nav-tabs { display: flex; height: 58px; }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-tab.active {
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-bottom-color: var(--ink-primary);
+    }
+    .wallet-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-archival);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+    }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .page-title {
+      font-family: var(--font-editorial);
+      font-size: 32px;
+      font-weight: 400;
+      margin: 4px 0 0;
+      line-height: 1.1;
+    }
+    .mono-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    /* 4-Column Hairline KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border-hairline);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      padding: 18px 20px;
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.danger { color: var(--v-alert-ink); }
+
+    /* Two-Column Issue Layout */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 22px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-full { grid-column: span 2; }
+    label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      background: var(--bg-card);
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      color: var(--ink-primary);
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--border-strong); }
+
+    .btn-primary {
+      height: 46px;
+      padding: 0 20px;
+      background: var(--ink-primary);
+      color: var(--bg-card);
+      border: 1px solid var(--ink-primary);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-danger {
+      height: 38px;
+      padding: 0 14px;
+      background: var(--v-alert-bg);
+      color: var(--v-alert-ink);
+      border: 1px solid var(--v-alert-bdr);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Editorial Ledger Table (Radar) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+    }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--bg-inset);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tr.flash-new { background: var(--v-alert-bg); }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .tag-info { background: var(--bg-inset); color: var(--ink-secondary); border-color: var(--border-hairline); }
+    .tag-ok { background: var(--v-verified-bg); color: var(--v-verified-ink); border-color: var(--v-verified-bdr); }
+    .tag-warn { background: var(--v-warn-bg); color: var(--v-warn-ink); border-color: var(--v-warn-bdr); }
+    .tag-crit { background: var(--v-alert-bg); color: var(--v-alert-ink); border-color: var(--v-alert-bdr); }
+
+    .mint-output {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--v-verified-bdr);
+      background: var(--v-verified-bg);
+      color: var(--v-verified-ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-left">
+      <span class="wordmark">ETCH</span>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" id="navIssue" onclick="showTab('issue')">01 · Issue &amp; Print Card</button>
+        <button class="nav-tab" id="navRadar" onclick="showTab('radar')">02 · Anti-Counterfeit Radar</button>
+      </nav>
+    </div>
+    <div class="wallet-badge">X LAYER (196) · ATELIER PERAK · 0x12AB...89EF</div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================================================================== -->
+    <!-- TAB 1: ISSUE PASSPORT & PRINT 85x120mm CARD                          -->
+    <!-- ==================================================================== -->
+    <section id="tabIssue">
+      <div class="page-head">
+        <div>
+          <div class="mono-k">UNIT 3 · CONSOLIDATED 2-TAB ISSUER STUDIO</div>
+          <h1 class="page-title">Issue Immortal Physical Passport</h1>
+        </div>
+        <div class="mono-k">GAS ESTIMATE: &lt;$0.001 OKB · TAPERELAY: 0 GAS</div>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-full">
+              <label>Artifact Title</label>
+              <input id="fTitle" value="Hand-Forged 925 Sterling Filigree Signet Ring" />
+            </div>
+            <div>
+              <label>Serial Number</label>
+              <input id="fSerial" value="KTG-SLV-2026-0043" style="font-family: var(--font-mono);" />
+            </div>
+            <div>
+              <label>Edition</label>
+              <input id="fEdition" value="02 / 10" style="font-family: var(--font-mono);" />
+            </div>
+            <div>
+              <label>Material &amp; Weight</label>
+              <input id="fMaterial" value="925 Sterling Silver · 14.2 gr" />
+            </div>
+            <div>
+              <label>Warranty Duration</label>
+              <select id="fWarranty">
+                <option value="24">24 Months (On-Chain Enforced)</option>
+                <option value="12">12 Months</option>
+                <option value="60">60 Months (Heirloom)</option>
+              </select>
+            </div>
+            <div class="form-full">
+              <label>TapeRelay Media Bundle (0 Gas · SHA-256 Chunk Verified)</label>
+              <input value="macro_hallmark_925.webp (184 KB), craft_polish_8s.mp4 (2.4 MB)" readonly style="background: var(--bg-archival); font-family: var(--font-mono); font-size: 12px;" />
+            </div>
+            <div class="form-full">
+              <button class="btn-primary" style="width:100%;" onclick="mintDemoPassport()">
+                Generate Salted PIN, Upload TapeRelay &amp; Mint on X Layer
+              </button>
+            </div>
+          </div>
+          <div id="mintOutput" class="mint-output hidden"></div>
+        </div>
+
+        <div class="card" style="background: var(--bg-archival);">
+          <div class="mono-k" style="margin-bottom: 10px;">PHYSICAL CERTIFICATE PREVIEW (85 × 120 MM)</div>
+          <div style="border: 1px solid var(--border-strong); background: var(--bg-card); padding: 18px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #141412; padding-bottom:8px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em;">
+              <strong>ETCH</strong><span>ARCHIVAL CERTIFICATE</span>
+            </div>
+            <div style="font-family:var(--font-editorial); font-size:21px; margin:12px 0 8px;" id="previewTitle">
+              Hand-Forged 925 Sterling Filigree Signet Ring
+            </div>
+            <div style="border:1px solid #D6D0C4; padding:14px; text-align:center; background:#FFF; font-family:var(--font-mono); font-size:11px; margin:12px 0;">
+              [ LIVE X LAYER DEWEB QR ]<br/>
+              <span style="color:#847E73; font-size:10px;" id="previewSerial">KTG-SLV-2026-0043</span>
+            </div>
+            <div style="border:1px dashed #57534E; padding:10px; text-align:center; background:#F6F4EE; font-family:var(--font-mono);">
+              <div style="font-size:9.5px; color:#57534E; letter-spacing:0.1em;">SEALED REVERSE PIN (NEVER STORED IN DB)</div>
+              <div style="font-size:18px; font-weight:700; letter-spacing:0.2em; margin-top:4px;" id="previewPin">PENDING MINT</div>
+            </div>
+          </div>
+          <a href="./printable-certificate-card.html" target="_blank" class="btn-primary" style="display:flex; align-items:center; justify-content:center; text-decoration:none; margin-top:14px; width:100%;">
+            Open Print-Ready 85×120mm Sheet →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- TAB 2: LIVE BRAND ANTI-COUNTERFEIT RADAR                             -->
+    <!-- ==================================================================== -->
+    <section id="tabRadar" class="hidden">
+      <div class="page-head">
+        <div>
+          <div class="mono-k">REAL-TIME X LAYER EVENT INDEXER · 3S POLLING</div>
+          <h1 class="page-title">Brand Anti-Counterfeit Radar</h1>
+        </div>
+        <button class="btn-danger" onclick="simulateCloneAlert()">+ Simulate Incoming Phone Clone Trap</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="mono-k">Issued Passports</div>
+          <div class="kpi-val" id="kpiIssued">12</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-k">Claimed by Buyers</div>
+          <div class="kpi-val" id="kpiClaimed">4</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-k">24H Verifications</div>
+          <div class="kpi-val" id="kpiScans">38</div>
+        </div>
+        <div class="kpi-card">
+          <div class="mono-k">Active Clone Alerts</div>
+          <div class="kpi-val danger" id="kpiAlerts">1</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp (UTC)</th>
+            <th>Serial No.</th>
+            <th>Event Type</th>
+            <th>Circuit Verdict</th>
+            <th>Approx. Location</th>
+            <th>X Layer Proof</th>
+          </tr>
+        </thead>
+        <tbody id="radarBody">
+          <tr>
+            <td style="font-family:var(--font-mono); font-size:12px;">2026-12-06 14:22:09</td>
+            <td style="font-family:var(--font-mono);">KTG-SLV-2026-0042</td>
+            <td><span class="tag tag-crit">CRITICAL · DUPLICATE_CLAIM</span></td>
+            <td style="font-family:var(--font-mono); color:#991B1B;">#100 CLONE_ALERT</td>
+            <td>Jakarta, ID</td>
+            <td style="font-family:var(--font-mono); font-size:11.5px;">0x33a1...09fe</td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono); font-size:12px;">2026-12-06 14:18:41</td>
+            <td style="font-family:var(--font-mono);">KTG-SLV-2026-0042</td>
+            <td><span class="tag tag-ok">CLAIM_SUCCESS</span></td>
+            <td style="font-family:var(--font-mono); color:#0F5132;">#011 CLAIM_APPROVED</td>
+            <td>Yogyakarta, ID</td>
+            <td style="font-family:var(--font-mono); font-size:11.5px;">0x91e4...77b2</td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono); font-size:12px;">2026-12-06 14:17:05</td>
+            <td style="font-family:var(--font-mono);">KTG-SLV-2026-0042</td>
+            <td><span class="tag tag-info">SCAN_VIEW</span></td>
+            <td style="font-family:var(--font-mono);">#001 UNCLAIMED</td>
+            <td>Yogyakarta, ID</td>
+            <td style="font-family:var(--font-mono); font-size:11.5px;">Read-Only DeWEB</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script>
+    const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    let alertCount = 1;
+    let scanCount = 38;
+
+    function showTab(tab) {
+      document.getElementById('tabIssue').classList.toggle('hidden', tab !== 'issue');
+      document.getElementById('tabRadar').classList.toggle('hidden', tab !== 'radar');
+      document.getElementById('navIssue').classList.toggle('active', tab === 'issue');
+      document.getElementById('navRadar').classList.toggle('active', tab === 'radar');
+    }
+
+    function randomPin() {
+      let s = '';
+      for (let i = 0; i < 8; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      return s.slice(0, 4) + '-' + s.slice(4);
+    }
+
+    function mintDemoPassport() {
+      const pin = randomPin();
+      const serial = document.getElementById('fSerial').value.trim();
+      const title = document.getElementById('fTitle').value.trim();
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewSerial').textContent = serial;
+      document.getElementById('previewPin').textContent = pin;
+
+      const out = document.getElementById('mintOutput');
+      out.classList.remove('hidden');
+      out.innerHTML =
+        '<strong>MINTED ON X LAYER MAINNET</strong><br/>' +
+        'Serial: ' + serial + ' · Salted PIN Hash anchored (raw PIN purged on tab close)<br/>' +
+        'TapeRelay Manifest: tr_chunk_4e92a10c (0 gas) · Tx: 0x77b1...42de';
+
+      const kpi = document.getElementById('kpiIssued');
+      kpi.textContent = String(parseInt(kpi.textContent, 10) + 1);
+    }
+
+    function simulateCloneAlert() {
+      alertCount += 1;
+      scanCount += 1;
+      document.getElementById('kpiAlerts').textContent = String(alertCount);
+      document.getElementById('kpiScans').textContent = String(scanCount);
+
+      const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      const tr = document.createElement('tr');
+      tr.className = 'flash-new';
+      tr.innerHTML =
+        '<td style="font-family:var(--font-mono); font-size:12px;">' + now + '</td>' +
+        '<td style="font-family:var(--font-mono);">KTG-SLV-2026-0042</td>' +
+        '<td><span class="tag tag-crit">CRITICAL · DUPLICATE_CLAIM</span></td>' +
+        '<td style="font-family:var(--font-mono); color:#991B1B;">#100 CLONE_ALERT</td>' +
+        '<td>Surabaya, ID</td>' +
+        '<td style="font-family:var(--font-mono); font-size:11.5px;">0x' + Math.random().toString(16).slice(2,6) + '...f91a</td>';
+      const tbody = document.getElementById('radarBody');
+      tbody.insertBefore(tr, tbody.firstChild);
+    }
+  </script>
+</body>
+</html>

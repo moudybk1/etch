@@ -1,0 +1,18 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+via_ir = true  # registry does not compile without it (stack too deep: 16-field Passport getter)
+evm_version = "paris"
+
+[rpc_endpoints]
+xlayer = "${XLAYER_RPC_URL}"
+
+[etherscan]
+xlayer = { key = "${OKLINK_API_KEY}", chain = 196, url = "https://www.oklink.com/api/v5/explorer/contract/verify-source-code-plugin/XLAYER" }
+
+[lint]
+lint_on_build = false

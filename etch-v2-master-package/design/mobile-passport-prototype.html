@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch — Immortal Archival Passport (Air-Gapped X Layer DeWEB)</title>
+  <style>
+    :root {
+      --bg-archival: #F6F4EE;
+      --bg-card: #FDFCF9;
+      --bg-inset: #ECE8DF;
+      --ink-primary: #141412;
+      --ink-secondary: #57534E;
+      --ink-muted: #847E73;
+      --border-hairline: #D6D0C4;
+      --border-strong: #141412;
+
+      --v-verified-bg: #EAF4EE; --v-verified-ink: #0F5132; --v-verified-bdr: #198754;
+      --v-unclaimed-bg: #FDF6E3; --v-unclaimed-ink: #7C4D00; --v-unclaimed-bdr: #C48B17;
+      --v-alert-bg: #FCEAEA; --v-alert-ink: #991B1B; --v-alert-bdr: #DC2626;
+      --v-expired-bg: #F1F2EA; --v-expired-ink: #3F4D2A; --v-expired-bdr: #6B7B4E;
+
+      --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-archival);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .preview-toolbar {
+      max-width: 430px;
+      margin: 12px auto 0;
+      padding: 10px 12px;
+      border: 1px dashed var(--border-hairline);
+      background: var(--bg-inset);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .preview-toolbar-title {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    .preview-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preview-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 5px 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .preview-btn.active {
+      background: var(--ink-primary);
+      color: var(--bg-card);
+      border-color: var(--ink-primary);
+    }
+
+    .dossier {
+      max-width: 430px;
+      margin: 12px auto 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    .ledger-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .wordmark { font-weight: 700; color: var(--ink-primary); letter-spacing: 0.26em; }
+    .deweb-tag { color: var(--ink-secondary); }
+
+    /* Air-Gap Sandbox Guarantee Strip */
+    .airgap-strip {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 16px;
+      background: var(--bg-inset);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .status-stamp {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .status-stamp.state-unclaimed { background: var(--v-unclaimed-bg); color: var(--v-unclaimed-ink); border-bottom-color: var(--v-unclaimed-bdr); }
+    .status-stamp.state-claimed { background: var(--v-verified-bg); color: var(--v-verified-ink); border-bottom-color: var(--v-verified-bdr); }
+    .status-stamp.state-alert { background: var(--v-alert-bg); color: var(--v-alert-ink); border-bottom-color: var(--v-alert-bdr); }
+    .status-stamp.state-expired { background: var(--v-expired-bg); color: var(--v-expired-ink); border-bottom-color: var(--v-expired-bdr); }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .status-left { display: flex; align-items: center; gap: 8px; }
+    .status-sq { width: 8px; height: 8px; background: currentColor; flex-shrink: 0; }
+    .status-note { margin-top: 8px; font-size: 12.5px; line-height: 1.45; }
+
+    .media-section { border-bottom: 1px solid var(--border-hairline); }
+    .media-stage {
+      aspect-ratio: 4 / 3;
+      background: #E8E3D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .media-svg { width: 100%; height: 100%; display: block; }
+    .media-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 16px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+    }
+    .media-tabs { display: flex; gap: 4px; }
+    .media-tab {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-archival);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .media-tab.active {
+      background: var(--ink-primary);
+      color: var(--bg-card);
+      border-color: var(--ink-primary);
+    }
+
+    .artifact-header {
+      padding: 20px 16px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    .artifact-title {
+      font-family: var(--font-editorial);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+    }
+    .artifact-note { margin: 0; font-size: 13.5px; color: var(--ink-secondary); }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .spec-cell { background: var(--bg-card); padding: 12px 16px; }
+    .spec-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .spec-v {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Clean Sandbox-Safe Action Bridge (Zero Outbound fetch() inside DeWEB) */
+    .bridge-panel {
+      padding: 20px 16px;
+      background: var(--bg-archival);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .section-head {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      margin: 0 0 8px;
+    }
+    .section-desc { margin: 0 0 14px; font-size: 13px; color: var(--ink-secondary); }
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 48px;
+      text-decoration: none;
+      background: var(--ink-primary);
+      color: var(--bg-card);
+      border: 1px solid var(--ink-primary);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .btn-link:hover { background: #2A2926; }
+    .btn-link-secondary {
+      margin-top: 8px;
+      height: 42px;
+      background: transparent;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+    }
+    .bridge-footnote {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .provenance-section {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .timeline {
+      margin: 14px 0 0;
+      padding: 0 0 0 14px;
+      list-style: none;
+      border-left: 1px solid var(--border-hairline);
+    }
+    .timeline li { position: relative; padding: 0 0 16px 14px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 5px;
+      width: 7px;
+      height: 7px;
+      background: var(--ink-primary);
+    }
+    .timeline li.pending::before {
+      background: var(--bg-card);
+      border: 1px solid var(--ink-muted);
+    }
+    .tl-date { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; }
+    .tl-title { font-size: 13.5px; font-weight: 500; color: var(--ink-primary); }
+    .tl-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary); }
+
+    details.proof-drawer { background: var(--bg-inset); }
+    details.proof-drawer summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .proof-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+    .proof-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .proof-line:last-child { border-bottom: none; }
+    .proof-val { color: var(--ink-primary); word-break: break-all; text-align: right; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Preview Switcher (Stripped in Production DeWEB Build) -->
+  <div class="preview-toolbar">
+    <div class="preview-toolbar-title">UNIT 1: AIR-GAPPED DEWEB PASSPORT (0 WEB2 REQUESTS) — STATE PREVIEW</div>
+    <div class="preview-buttons">
+      <button class="preview-btn active" onclick="setMode('unclaimed')">001 Unclaimed</button>
+      <button class="preview-btn" onclick="setMode('claimed')">010 Claimed</button>
+      <button class="preview-btn" onclick="setMode('clone')">100 Clone Alert</button>
+      <button class="preview-btn" onclick="setMode('bruteforce')">101 Brute-Force</button>
+      <button class="preview-btn" onclick="setMode('revoked')">111 Revoked</button>
+    </div>
+  </div>
+
+  <main class="dossier">
+    <header class="ledger-top">
+      <span class="wordmark">ETCH</span>
+      <span class="deweb-tag">X LAYER DEWEB · SHA-256</span>
+    </header>
+    <div class="airgap-strip">
+      <span>AIR-GAPPED SANDBOX · 0 WEB2 SERVERS</span>
+      <span>XLAYER RPC + TAPERELAY</span>
+    </div>
+
+    <section class="status-stamp state-unclaimed" id="statusStamp">
+      <div class="status-row">
+        <span class="status-left">
+          <span class="status-sq"></span>
+          <span id="statusLabel">VERIFIED AUTHENTIC · UNCLAIMED</span>
+        </span>
+        <span id="verdictTag">VERDICT #001</span>
+      </div>
+      <div class="status-note" id="statusNote">
+        Genuine physical artifact anchored on X Layer. Break the physical PIN seal on the reverse of your certificate card to claim ownership at zero gas.
+      </div>
+    </section>
+
+    <section class="media-section">
+      <div class="media-stage">
+        <svg class="media-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#ECE7DC"/>
+          <rect x="20" y="20" width="360" height="260" fill="none" stroke="#C8C1B3" stroke-width="1"/>
+          <line x1="20" y1="150" x2="380" y2="150" stroke="#DDD6C8" stroke-width="1"/>
+          <line x1="200" y1="20" x2="200" y2="280" stroke="#DDD6C8" stroke-width="1"/>
+          <circle cx="200" cy="148" r="62" fill="none" stroke="#141412" stroke-width="1.5"/>
+          <circle cx="200" cy="148" r="46" fill="none" stroke="#57534E" stroke-width="1"/>
+          <rect x="172" y="120" width="56" height="56" fill="#141412"/>
+          <rect x="179" y="127" width="42" height="42" fill="none" stroke="#F6F4EE" stroke-width="1"/>
+          <text x="200" y="152" text-anchor="middle" fill="#F6F4EE" font-family="monospace" font-size="11" letter-spacing="2">925</text>
+          <text x="34" y="42" fill="#57534E" font-family="monospace" font-size="9.5" letter-spacing="1.2">TAPERELAY ARCHIVAL PLATE</text>
+          <text x="34" y="268" fill="#847E73" font-family="monospace" font-size="9">CHUNK SHA-256 VERIFIED · 0 GAS STREAM</text>
+        </svg>
+      </div>
+      <div class="media-caption-bar">
+        <span id="mediaCaption">Fig. 01 — Macro Hallmark 925 Elevation</span>
+        <div class="media-tabs">
+          <button class="media-tab active" onclick="setMedia(0, this)">01</button>
+          <button class="media-tab" onclick="setMedia(1, this)">02</button>
+          <button class="media-tab" onclick="setMedia(2, this)">CLIP</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="artifact-header">
+      <div class="brand-eyebrow">ATELIER PERAK NUSANTARA · KOTAGEDE, YOGYAKARTA</div>
+      <h1 class="artifact-title">Hand-Forged 925 Sterling Filigree Signet Ring</h1>
+      <p class="artifact-note">
+        Individually hand-chiseled using traditional fine-wire filigree soldering, set with natural obsidian, and stamped with master artisan hallmark 925.
+      </p>
+    </section>
+
+    <section class="spec-grid">
+      <div class="spec-cell">
+        <div class="spec-k">Serial Number</div>
+        <div class="spec-v">KTG-SLV-2026-0042</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Edition</div>
+        <div class="spec-v">01 / 10</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Material &amp; Weight</div>
+        <div class="spec-v">925 Silver · 14.2 gr</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Manufactured</div>
+        <div class="spec-v">28 NOV 2026</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Warranty Status</div>
+        <div class="spec-v">ACTIVE · UNTIL NOV 2028</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Current Owner</div>
+        <div class="spec-v" id="ownerVal">UNCLAIMED (BRAND SEALED)</div>
+      </div>
+    </section>
+
+    <!-- Sandbox-Safe External Action Bridge (Zero fetch() inside DeWEB!) -->
+    <section class="bridge-panel">
+      <h2 class="section-head" id="bridgeTitle">First Ownership Claim &amp; Resale Actions</h2>
+      <p class="section-desc" id="bridgeDesc">
+        This verification page runs 100% air-gapped on X Layer DeWEB with zero Web2 server calls. To execute a gasless PIN claim or secondary transfer without a wallet, continue to the Etch Claim Gateway.
+      </p>
+
+      <a id="primaryBridgeLink" class="btn-link" href="./claim-gateway-prototype.html#serial=0x8a4f9012c91b&mode=claim">
+        Open Gasless Claim Gateway (0 Gas) →
+      </a>
+      <a id="secondaryBridgeLink" class="btn-link btn-link-secondary" href="./claim-gateway-prototype.html#serial=0x8a4f9012c91b&mode=transfer">
+        Secondary Market Transfer →
+      </a>
+
+      <div class="bridge-footnote">
+        IMMORTAL GUARANTEE: Even if claim.etch.app is offline 20 years from now, this DeWEB passport and its TapeRelay media remain 100% verifiable directly from X Layer.
+      </div>
+    </section>
+
+    <section class="provenance-section">
+      <h2 class="section-head">Immutable Provenance Ledger</h2>
+      <ul class="timeline">
+        <li>
+          <div class="tl-date">28 NOV 2026 · 09:14 UTC</div>
+          <div class="tl-title">Issued by Atelier Perak Nusantara</div>
+          <div class="tl-sub">X Layer Tx: 0x81f4...90c2 · Circuit Gate Initialized</div>
+        </li>
+        <li class="pending" id="claimTimelineNode">
+          <div class="tl-date">AWAITING FIRST BUYER</div>
+          <div class="tl-title">Sealed Retail Ownership Claim</div>
+          <div class="tl-sub">Requires physical 8-character PIN verified by EtchVerifyGate</div>
+        </li>
+      </ul>
+    </section>
+
+    <details class="proof-drawer">
+      <summary>
+        <span>On-Chain Cryptographic Proof (EtchVerifyGate)</span>
+        <span>+ EXPAND</span>
+      </summary>
+      <div class="proof-body">
+        <div class="proof-line"><span>Network</span><span class="proof-val">X Layer Mainnet (Chain ID 196)</span></div>
+        <div class="proof-line"><span>Registry Contract</span><span class="proof-val">0x7A42...EtchRegistry</span></div>
+        <div class="proof-line"><span>Circuit Adapter</span><span class="proof-val">0x51D0...TapeOutCircuitAdapter</span></div>
+        <div class="proof-line"><span>TapeOut Processor</span><span class="proof-val">0x3F19...TapeOutProcessor</span></div>
+        <div class="proof-line"><span>Circuit ID &amp; Vector</span><span class="proof-val" id="proofBits">EtchVerifyGate #42 · bits 100011 (35)</span></div>
+        <div class="proof-line"><span>Container (ERC-6551)</span><span class="proof-val">0x99CC...4246</span></div>
+        <div class="proof-line"><span>TapeRelay Manifest</span><span class="proof-val">tr_chunk_9f8e7d6c (SHA-256 OK)</span></div>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const CAPTIONS = [
+      'Fig. 01 — Macro Hallmark 925 Elevation',
+      'Fig. 02 — Interior Serial Engraving (KTG-SLV-2026-0042)',
+      'Fig. 03 — Hand-Polishing Craftsmanship Clip (8s · TapeRelay)'
+    ];
+    function setMedia(idx, btn) {
+      document.getElementById('mediaCaption').textContent = CAPTIONS[idx];
+      document.querySelectorAll('.media-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setMode(mode) {
+      document.querySelectorAll('.preview-btn').forEach(b => b.classList.remove('active'));
+      const map = { unclaimed: 0, claimed: 1, clone: 2, bruteforce: 3, revoked: 4 };
+      document.querySelectorAll('.preview-btn')[map[mode]].classList.add('active');
+
+      const stamp = document.getElementById('statusStamp');
+      const label = document.getElementById('statusLabel');
+      const tag = document.getElementById('verdictTag');
+      const note = document.getElementById('statusNote');
+      const ownerVal = document.getElementById('ownerVal');
+      const proofBits = document.getElementById('proofBits');
+      const tlNode = document.getElementById('claimTimelineNode');
+      const primaryLink = document.getElementById('primaryBridgeLink');
+
+      stamp.className = 'status-stamp';
+
+      if (mode === 'unclaimed') {
+        stamp.classList.add('state-unclaimed');
+        label.textContent = 'VERIFIED AUTHENTIC · UNCLAIMED';
+        tag.textContent = 'VERDICT #001';
+        note.textContent = 'Genuine physical artifact anchored on X Layer. Break the physical PIN seal on your printed card to claim ownership at zero gas.';
+        ownerVal.textContent = 'UNCLAIMED (BRAND SEALED)';
+        proofBits.textContent = 'EtchVerifyGate #42 · bits 100011 (35)';
+        primaryLink.textContent = 'Open Gasless Claim Gateway (0 Gas) →';
+        primaryLink.href = './claim-gateway-prototype.html#serial=0x8a4f9012c91b&mode=claim';
+        tlNode.className = 'pending';
+        tlNode.innerHTML = '<div class="tl-date">AWAITING FIRST BUYER</div><div class="tl-title">Sealed Retail Ownership Claim</div><div class="tl-sub">Requires physical 8-character PIN verified by EtchVerifyGate</div>';
+      } else if (mode === 'claimed') {
+        stamp.classList.add('state-claimed');
+        label.textContent = 'VERIFIED AUTHENTIC · CLAIMED';
+        tag.textContent = 'VERDICT #010';
+        note.textContent = 'Ownership permanently verified on X Layer. Do not purchase second-hand unless the current owner initiates an official Transfer Ownership handoff.';
+        ownerVal.textContent = 'A. WIJAYA (CLAIMED 06 DEC 2026)';
+        proofBits.textContent = 'EtchVerifyGate #42 · bits 100111 (39)';
+        primaryLink.textContent = 'Verify Seal / Test Clone Trap →';
+        primaryLink.href = './claim-gateway-prototype.html#serial=0x8a4f9012c91b&mode=clone';
+        tlNode.className = '';
+        tlNode.innerHTML = '<div class="tl-date">06 DEC 2026 · 14:18 UTC</div><div class="tl-title">Claimed by A. Wijaya (0 Gas)</div><div class="tl-sub">EtchVerifyGate Verdict #011 · Tx: 0x91e4...77b2</div>';
+      } else if (mode === 'clone') {
+        stamp.classList.add('state-alert');
+        label.textContent = 'COUNTERFEIT WARNING · CLONE ALERT';
+        tag.textContent = 'VERDICT #100';
+        note.textContent = 'STOP: Duplicate claim attempted on an already-claimed certificate. This QR may have been photocopied onto counterfeit goods. Anomaly logged on X Layer.';
+        ownerVal.textContent = 'A. WIJAYA (ORIGINAL OWNER)';
+        proofBits.textContent = 'EtchVerifyGate #42 · bits 101111 (47)';
+      } else if (mode === 'bruteforce') {
+        stamp.classList.add('state-alert');
+        label.textContent = 'SECURITY LOCK · BRUTE-FORCE ALERT';
+        tag.textContent = 'VERDICT #101';
+        note.textContent = 'Claims locked by EtchVerifyGate after 3 invalid PIN attempts. Counterfeit probing logged on X Layer and dispatched to Brand Radar.';
+        ownerVal.textContent = 'LOCKED PENDING BRAND REVIEW';
+        proofBits.textContent = 'EtchVerifyGate #42 · bits 110011 (51)';
+      } else if (mode === 'revoked') {
+        stamp.classList.add('state-alert');
+        label.textContent = 'CERTIFICATE VOIDED BY BRAND';
+        tag.textContent = 'VERDICT #111';
+        note.textContent = 'Serial formally revoked by Atelier Perak Nusantara (Stolen in Transit). Do not accept as authentic.';
+        ownerVal.textContent = 'VOID / REVOKED';
+        proofBits.textContent = 'EtchVerifyGate #42 · bits 100001 (33)';
+      }
+    }
+
+    // Support returning from Claim Gateway with updated state in hash
+    if (location.hash.includes('state=claimed')) setMode('claimed');
+    if (location.hash.includes('state=clone')) setMode('clone');
+  </script>
+</body>
+</html>

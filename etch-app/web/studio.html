@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etch — Issuer Studio &amp; Brand Anti-Counterfeit Radar</title>
+  <style>/*CSS*/</style>
+</head>
+<body>
+  <header class="topbar ink">
+    <a class="wordmark" href="/" aria-label="Etch home">ETCH</a>
+    <nav class="nav-tabs hidden" id="nav" role="tablist" aria-label="Studio sections">
+      <button class="nav-tab" id="navIssue" role="tab" aria-selected="true" aria-controls="tabIssue">Issue &amp; print card</button>
+      <button class="nav-tab" id="navRadar" role="tab" aria-selected="false" aria-controls="tabRadar">Anti-counterfeit radar <span class="nav-count hidden" id="navAlerts"></span></button>
+    </nav>
+    <div class="account">
+      <div class="account-id">
+        <div class="account-name" id="accountName">Not connected</div>
+        <div class="account-sub" id="accountSub"></div>
+      </div>
+      <button class="btn sm ghost hidden" id="signOut" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Gate: connect wallet -> sign in -> register brand -->
+    <section id="gate" class="gate">
+      <h1 class="page-title" id="gateTitle">Connect your brand wallet</h1>
+      <div id="gateBody"></div>
+      <div id="gateStatus" class="notice hidden" role="status"></div>
+    </section>
+
+    <!-- TAB 1 -->
+    <section id="tabIssue" class="hidden" role="tabpanel" aria-labelledby="navIssue">
+      <div class="page-head ink">
+        <h1 class="page-title">Issue Immortal Physical Passport</h1>
+        <div class="mono-k">PIN &amp; salt generated in this browser · never stored</div>
+      </div>
+
+      <div class="issue-grid">
+        <form class="panel" id="issueForm" autocomplete="off">
+          <fieldset>
+            <legend>Artifact</legend>
+            <div class="form-grid">
+              <div class="form-full">
+                <label for="fTitle">Title</label>
+                <input id="fTitle" required maxlength="180" placeholder="Hand-Forged 925 Sterling Filigree Signet Ring" />
+              </div>
+              <div class="form-full">
+                <label for="fMaterial">Material &amp; weight</label>
+                <input id="fMaterial" required maxlength="240" placeholder="925 Sterling Silver · 14.2 gr" />
+              </div>
+              <div class="form-full">
+                <label for="fArtisan">Artisan <span class="opt">· optional</span></label>
+                <input id="fArtisan" maxlength="80" placeholder="M. Sudirman" />
+              </div>
+              <div class="form-full">
+                <label for="fNote">Archival note <span class="opt">· optional</span></label>
+                <textarea id="fNote" maxlength="400" placeholder="Individually hand-chiseled using traditional fine-wire filigree soldering…"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Record</legend>
+            <div class="form-grid">
+              <div class="form-full">
+                <label for="fSerial">Serial number</label>
+                <input id="fSerial" class="mono" required maxlength="64" placeholder="KTG-SLV-2026-0042" spellcheck="false" aria-describedby="fSerialHint" />
+                <p class="hint" id="fSerialHint">Unique per item. Printed on the card and locked to your wallet on-chain.</p>
+              </div>
+              <div>
+                <label for="fEdition">Edition</label>
+                <input id="fEdition" class="mono" required maxlength="40" placeholder="01 / 10" />
+              </div>
+              <div>
+                <label for="fDate">Manufactured</label>
+                <input id="fDate" type="date" required />
+              </div>
+              <div class="form-full">
+                <label for="fWarranty">Warranty</label>
+                <select id="fWarranty">
+                  <option value="24">24 months (on-chain enforced)</option>
+                  <option value="12">12 months</option>
+                  <option value="60">60 months (heirloom)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Photographs</legend>
+            <div class="form-grid">
+              <div class="form-full">
+                <label for="fHero">Hero macro photo</label>
+                <div class="file-row"><input id="fHero" type="file" accept="image/*" required aria-describedby="fHeroHint" /></div>
+                <p class="hint" id="fHeroHint">Shown first on the passport. Resized to 1600 px WebP before upload.</p>
+              </div>
+              <div class="form-full">
+                <label for="fDetail">Detail or hallmark photo <span class="opt">· optional</span></label>
+                <div class="file-row"><input id="fDetail" type="file" accept="image/*" /></div>
+              </div>
+              <div class="form-full">
+                <label for="fClip">Craftsmanship clip <span class="opt">· optional, MP4 up to 8 MB</span></label>
+                <input id="fClip" type="file" accept="video/mp4,video/webm" />
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="btn block lg" id="mintBtn" type="submit">Mint passport on X Layer</button>
+          <p class="hint">Uploads the media, generates the sealed PIN here, then asks your wallet to sign one transaction.</p>
+          <div id="issueStatus" class="notice log hidden" role="status"></div>
+        </form>
+
+        <aside class="panel preview ink" id="previewCard" aria-label="Certificate card preview">
+          <div class="preview-head no-print">
+            <h2 class="h2">Certificate card</h2>
+            <span class="mono-k">85 × 120 mm · front &amp; back · print at 100%</span>
+          </div>
+          <div class="sheet">
+            <div class="pcard-wrap">
+              <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+              <div class="pcard">
+                <div>
+                  <div class="pcard-header"><span class="pcard-wordmark" style="letter-spacing: 0.28em;">ETCH</span><span>ARCHIVAL CERTIFICATE</span></div>
+                  <div class="pcard-brand" id="cBrand"></div>
+                  <h1 class="pcard-title" id="cTitle">Artifact title</h1>
+                </div>
+                <div>
+                  <div class="qr-zone" id="cQr"><div class="qr-pending">LIVE QR<br/>AFTER MINT</div></div>
+                  <div class="qr-caption">Point native camera to verify origin<br/>No app download · No crypto wallet required</div>
+                </div>
+                <div class="pcard-footer"><span id="cSerialFoot">NO. —</span><span>IMMORTAL · X LAYER DEWEB</span></div>
+              </div>
+            </div>
+            <div class="pcard-wrap">
+              <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
+              <div class="pcard">
+                <div>
+                  <div class="pcard-header"><span class="pcard-wordmark">PROVENANCE RECORD</span><span id="cEdition">EDITION —</span></div>
+                  <div class="back-grid">
+                    <div class="back-cell"><div class="bk">Serial Number</div><div class="bv" id="cSerial">—</div></div>
+                    <div class="back-cell"><div class="bk">Material</div><div class="bv" id="cMaterial">—</div></div>
+                    <div class="back-cell"><div class="bk">Date Forged</div><div class="bv" id="cDate">—</div></div>
+                    <div class="back-cell"><div class="bk">Warranty</div><div class="bv" id="cWarranty">24 MONTHS</div></div>
+                  </div>
+                  <div class="pin-seal-wrap">
+                    <div class="pin-seal-label">One-Time Ownership Claim PIN</div>
+                    <div class="pin-scratch-box pin-pending" id="cPin">PENDING MINT</div>
+                    <div class="pin-sub">Cover with 45×15mm scratch-off seal</div>
+                  </div>
+                  <ol class="steps-list">
+                    <li>Scan the front QR with your phone camera.</li>
+                    <li>Reveal the PIN above and tap <strong>Claim Ownership (0 Gas)</strong>.</li>
+                    <li>Save your Recovery Code for resale. Copied QRs trigger a Clone Alert.</li>
+                  </ol>
+                </div>
+                <div class="pcard-footer"><span>CIRCUIT: ETCHVERIFYGATE</span><span>VERIFIED ON X LAYER</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="hint no-print" id="previewHint">Updates as you type. The live QR and the sealed PIN appear after minting.</p>
+          <div id="afterMint" class="after-mint no-print hidden">
+            <div class="notice ok" id="mintNote" role="status"></div>
+            <div class="mint-actions">
+              <button class="btn paper" id="printBtn" type="button">Print card / save PDF</button>
+              <button class="btn ghost" id="purgeBtn" type="button">Card printed — issue next item</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tabRadar" class="hidden" role="tabpanel" aria-labelledby="navRadar">
+      <div class="page-head ink">
+        <h1 class="page-title">Brand Anti-Counterfeit Radar</h1>
+        <div class="mono-k live" id="radarClock" role="status">Connecting…</div>
+      </div>
+
+      <div class="kpi-grid ink">
+        <div class="kpi-card"><div class="mono-k">Issued passports</div><div class="kpi-val" id="kpiIssued">0</div></div>
+        <div class="kpi-card"><div class="mono-k">Claimed by buyers</div><div class="kpi-val" id="kpiClaimed">0</div></div>
+        <div class="kpi-card"><div class="mono-k">Scans, last 24 h</div><div class="kpi-val" id="kpiScans">0</div></div>
+        <div class="kpi-card" id="kpiAlertCard"><div class="mono-k">Clone &amp; lock alerts</div><div class="kpi-val" id="kpiAlerts">0</div></div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="h2">Activity</h2>
+        <div class="seg" role="group" aria-label="Filter activity">
+          <button type="button" id="fltAll" aria-pressed="true">All</button>
+          <button type="button" id="fltAlerts" aria-pressed="false">Alerts only</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time (UTC)</th><th>Serial no.</th><th>Event</th><th>Circuit verdict</th><th>Approx. location</th><th>X Layer proof</th></tr>
+          </thead>
+          <tbody id="radarBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-gap">
+        <div class="section-head">
+          <h2 class="h2">Passport ledger</h2>
+          <span class="mono-k" id="ledgerCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Serial no.</th><th>Artifact</th><th>Status</th><th>Owner</th><th class="num">Failed PINs</th><th></th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+        <div id="ledgerStatus" class="notice hidden" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <form method="dialog">
+      <h2 class="h2" id="dlgTitle"></h2>
+      <p id="dlgBody"></p>
+      <div id="dlgField">
+        <label for="dlgInput">Reason · stored on-chain</label>
+        <input id="dlgInput" maxlength="120" spellcheck="false" />
+      </div>
+      <div class="dialog-actions">
+        <button class="btn outline" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" id="dlgOk" value="ok"></button>
+      </div>
+    </form>
+  </dialog>
+  <script>window.__ETCH__=/*ETCH_CFG*/null</script>
+  <script>/*JS*/</script>
+</body>
+</html>

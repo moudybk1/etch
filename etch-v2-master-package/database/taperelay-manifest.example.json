@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "serialId": "KTG-SLV-2026-0042",
+  "serialHash": "0x8a4f9012e8b34d5f1c7a9012e8b34d5f1c7a9012e8b34d5f1c7a9012e8b3c91b",
+  "brand": {
+    "name": "Atelier Perak Nusantara",
+    "location": "Kotagede, Yogyakarta",
+    "wallet": "0x12ab0000000000000000000000000000000089ef",
+    "containerAddress": "0x99cc000000000000000000000000000000004246"
+  },
+  "artifact": {
+    "title": "Hand-Forged 925 Sterling Filigree Signet Ring",
+    "edition": "01 / 10",
+    "weightGrams": 14.2,
+    "materials": [
+      "925 Sterling Silver",
+      "Hand-Cut Natural Obsidian"
+    ],
+    "artisan": "M. Sudirman",
+    "manufacturedDate": "2026-11-28",
+    "archivalNote": "Individually hand-chiseled in Kotagede using traditional fine-wire filigree soldering and hallmarked 925."
+  },
+  "media": [
+    {
+      "role": "hero_macro",
+      "mimeType": "image/webp",
+      "relayKey": "tr_chunk_9f8e7d6c5b4a3210",
+      "byteLength": 184320,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "caption": "Fig. 01 \u2014 Macro elevation showing hand-soldered filigree shoulder"
+    },
+    {
+      "role": "detail_hallmark",
+      "mimeType": "image/webp",
+      "relayKey": "tr_chunk_5c4d3e2f1a0b9876",
+      "byteLength": 162800,
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "caption": "Fig. 02 \u2014 Interior 925 silver hallmark and serial engraving"
+    },
+    {
+      "role": "craftsmanship_clip",
+      "mimeType": "video/mp4",
+      "relayKey": "tr_chunk_1a2b3c4d5e6f7890",
+      "byteLength": 2480120,
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "caption": "Fig. 03 \u2014 Final hand-polishing and seal inspection (8 sec)"
+    }
+  ]
+}

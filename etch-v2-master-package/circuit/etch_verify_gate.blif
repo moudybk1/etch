@@ -1,0 +1,51 @@
+# Etch — EtchVerifyGate Deterministic Circuit (TapeOut / X Layer)
+# 6-bit input (b0..b5) -> 3-bit VerdictCode (y0 LSB, y1, y2 MSB)
+# Verified against all 64 exhaustive vectors in circuit/test_vectors.json
+.model EtchVerifyGate
+.inputs E N C P A W
+.outputs y0 y1 y2
+
+# Internal wires
+.names N notN
+0 1
+.names A notA
+0 1
+.names C notC
+0 1
+.names W notW
+0 1
+
+# y0 = E & (notN | A | notC)
+.names notN A notC y0_inner
+1-- 1
+-1- 1
+--1 1
+.names E y0_inner y0
+11 1
+
+# y1 = E & (notN | (notA & (C ^ P)))
+.names C P c_xor_p
+10 1
+01 1
+.names notA c_xor_p y1_branch
+11 1
+.names notN y1_branch y1_inner
+1- 1
+-1 1
+.names E y1_inner y1
+11 1
+
+# y2 = E & (notN | A | (C & (P | notW)))
+.names P notW p_or_notW
+1- 1
+-1 1
+.names C p_or_notW c_and_pw
+11 1
+.names notN A c_and_pw y2_inner
+1-- 1
+-1- 1
+--1 1
+.names E y2_inner y2
+11 1
+
+.end

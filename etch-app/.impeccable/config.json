@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "web/studio.html"
+        ],
+        "createdAt": "2026-12-02T15:32:16.406Z",
+        "reason": "agent: detector reads the template, whose CSS is injected at build time (/*CSS*/ placeholder); the built page has a clear scale (bold display h1/h2 well above the body size)"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "web/landing.html"
+        ],
+        "createdAt": "2026-12-02T15:50:36.594Z",
+        "reason": "agent: detector reads the template, whose CSS is injected at build time (/*CSS*/ placeholder); the built page has a clear scale (bold display h1/h2 well above the body size)"
+      }
+    ]
+  }
+}

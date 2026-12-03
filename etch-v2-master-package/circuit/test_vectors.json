@@ -1,0 +1,980 @@
+{
+  "circuitName": "EtchVerifyGate",
+  "version": "1.0.0",
+  "inputOrder": [
+    "b0_E",
+    "b1_N",
+    "b2_C",
+    "b3_P",
+    "b4_A",
+    "b5_W"
+  ],
+  "outputOrder": [
+    "y0_LSB",
+    "y1",
+    "y2_MSB"
+  ],
+  "totalVectors": 64,
+  "vectors": [
+    {
+      "inputInt": 0,
+      "inputBin": "000000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 1,
+      "inputBin": "000001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 2,
+      "inputBin": "000010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 3,
+      "inputBin": "000011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 1,
+      "expectedVerdictBin": "001",
+      "expectedVerdictName": "AUTHENTIC_UNCLAIMED"
+    },
+    {
+      "inputInt": 4,
+      "inputBin": "000100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 5,
+      "inputBin": "000101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 6,
+      "inputBin": "000110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 7,
+      "inputBin": "000111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 6,
+      "expectedVerdictBin": "110",
+      "expectedVerdictName": "AUTHENTIC_EXPIRED_WARRANTY"
+    },
+    {
+      "inputInt": 8,
+      "inputBin": "001000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 9,
+      "inputBin": "001001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 10,
+      "inputBin": "001010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 11,
+      "inputBin": "001011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 3,
+      "expectedVerdictBin": "011",
+      "expectedVerdictName": "CLAIM_APPROVED"
+    },
+    {
+      "inputInt": 12,
+      "inputBin": "001100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 13,
+      "inputBin": "001101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 14,
+      "inputBin": "001110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 15,
+      "inputBin": "001111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 4,
+      "expectedVerdictBin": "100",
+      "expectedVerdictName": "CLONE_ALERT_DUPLICATE"
+    },
+    {
+      "inputInt": 16,
+      "inputBin": "010000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 17,
+      "inputBin": "010001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 18,
+      "inputBin": "010010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 19,
+      "inputBin": "010011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 20,
+      "inputBin": "010100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 21,
+      "inputBin": "010101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 22,
+      "inputBin": "010110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 23,
+      "inputBin": "010111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 24,
+      "inputBin": "011000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 25,
+      "inputBin": "011001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 26,
+      "inputBin": "011010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 27,
+      "inputBin": "011011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 28,
+      "inputBin": "011100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 29,
+      "inputBin": "011101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 30,
+      "inputBin": "011110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 31,
+      "inputBin": "011111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 0
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 32,
+      "inputBin": "100000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 33,
+      "inputBin": "100001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 34,
+      "inputBin": "100010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 35,
+      "inputBin": "100011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 1,
+      "expectedVerdictBin": "001",
+      "expectedVerdictName": "AUTHENTIC_UNCLAIMED"
+    },
+    {
+      "inputInt": 36,
+      "inputBin": "100100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 37,
+      "inputBin": "100101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 38,
+      "inputBin": "100110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 39,
+      "inputBin": "100111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 2,
+      "expectedVerdictBin": "010",
+      "expectedVerdictName": "AUTHENTIC_CLAIMED"
+    },
+    {
+      "inputInt": 40,
+      "inputBin": "101000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 41,
+      "inputBin": "101001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 42,
+      "inputBin": "101010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 43,
+      "inputBin": "101011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 3,
+      "expectedVerdictBin": "011",
+      "expectedVerdictName": "CLAIM_APPROVED"
+    },
+    {
+      "inputInt": 44,
+      "inputBin": "101100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 45,
+      "inputBin": "101101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 46,
+      "inputBin": "101110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 47,
+      "inputBin": "101111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 0,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 4,
+      "expectedVerdictBin": "100",
+      "expectedVerdictName": "CLONE_ALERT_DUPLICATE"
+    },
+    {
+      "inputInt": 48,
+      "inputBin": "110000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 49,
+      "inputBin": "110001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 50,
+      "inputBin": "110010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 51,
+      "inputBin": "110011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 52,
+      "inputBin": "110100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 53,
+      "inputBin": "110101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 54,
+      "inputBin": "110110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 55,
+      "inputBin": "110111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 0,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 56,
+      "inputBin": "111000",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 57,
+      "inputBin": "111001",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 58,
+      "inputBin": "111010",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 59,
+      "inputBin": "111011",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 0,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    },
+    {
+      "inputInt": 60,
+      "inputBin": "111100",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 61,
+      "inputBin": "111101",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 0,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 7,
+      "expectedVerdictBin": "111",
+      "expectedVerdictName": "REVOKED_VOID"
+    },
+    {
+      "inputInt": 62,
+      "inputBin": "111110",
+      "bits": {
+        "b0_serialExists": 0,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 0,
+      "expectedVerdictBin": "000",
+      "expectedVerdictName": "INVALID_UNKNOWN"
+    },
+    {
+      "inputInt": 63,
+      "inputBin": "111111",
+      "bits": {
+        "b0_serialExists": 1,
+        "b1_isNotRevoked": 1,
+        "b2_alreadyClaimed": 1,
+        "b3_pinMatchOrIntent": 1,
+        "b4_attemptThresholdHit": 1,
+        "b5_withinWarranty": 1
+      },
+      "expectedVerdictInt": 5,
+      "expectedVerdictBin": "101",
+      "expectedVerdictName": "CLONE_ALERT_BRUTEFORCE"
+    }
+  ]
+}

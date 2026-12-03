@@ -1,0 +1,31 @@
+{
+  "name": "etch-app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node build.mjs",
+    "build:deweb": "node --env-file-if-exists=.env build.mjs --deweb",
+    "start": "node build.mjs && node --env-file-if-exists=.env server.mjs",
+    "test": "cd contracts && forge test && cd .. && node test/gate.mjs && node test/e2e.mjs",
+    "tapeout": "node --env-file-if-exists=.env scripts/tapeout.mjs",
+    "deploy": "cd contracts && set -a && . ../.env && set +a && forge script script/DeployXLayer.s.sol --rpc-url \"$XLAYER_RPC_URL\" --broadcast",
+    "publish:deweb": "node --env-file-if-exists=.env build.mjs --deweb && node --env-file-if-exists=.env scripts/publish-deweb.mjs",
+    "test:fork": "E2E_FORK_URL=${XLAYER_RPC_URL:-https://rpc.xlayer.tech} node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/koh-santepheap": "^5.3.0",
+    "@taperelay/client": "^0.1.0-test.132",
+    "pg": "^8.23.1",
+    "qrcode-generator": "^2.0.4",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

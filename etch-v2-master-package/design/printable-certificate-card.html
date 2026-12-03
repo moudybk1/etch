@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Etch — Print-Ready 85mm x 120mm Archival Certificate Card</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #E7E3DA;
+      color: #141412;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    .print-instructions {
+      max-width: 190mm;
+      margin: 0 auto 18px;
+      padding: 12px 16px;
+      background: #FDFCF9;
+      border: 1px solid #141412;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .print-btn {
+      background: #141412;
+      color: #FDFCF9;
+      border: none;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .print-instructions { display: none; }
+    }
+
+    .sheet {
+      display: flex;
+      justify-content: center;
+      gap: 14mm;
+      flex-wrap: wrap;
+    }
+
+    /* Exact 85mm x 120mm Portrait Certificate Card */
+    .card-wrap {
+      position: relative;
+      padding: 4mm;
+    }
+    .card {
+      width: 85mm;
+      height: 120mm;
+      background: #FDFCF9;
+      border: 0.35mm solid #141412;
+      padding: 6.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    /* Subtle Corner Crop Marks */
+    .crop {
+      position: absolute;
+      width: 3.5mm;
+      height: 3.5mm;
+      border-color: #847E73;
+      border-style: solid;
+      border-width: 0;
+    }
+    .crop.tl { top: 0; left: 0; border-top-width: 0.25mm; border-left-width: 0.25mm; }
+    .crop.tr { top: 0; right: 0; border-top-width: 0.25mm; border-right-width: 0.25mm; }
+    .crop.bl { bottom: 0; left: 0; border-bottom-width: 0.25mm; border-left-width: 0.25mm; }
+    .crop.br { bottom: 0; right: 0; border-bottom-width: 0.25mm; border-right-width: 0.25mm; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 3mm;
+      border-bottom: 0.35mm solid #141412;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6.8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .card-wordmark {
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .card-brand {
+      margin-top: 4mm;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #57534E;
+    }
+    .card-title {
+      margin: 1.8mm 0 0;
+      font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      font-size: 14.5pt;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    /* QR Frame */
+    .qr-zone {
+      margin: 4.5mm auto;
+      width: 44mm;
+      height: 44mm;
+      border: 0.3mm solid #D6D0C4;
+      background: #FFFFFF;
+      padding: 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-caption {
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6.2pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #57534E;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 3mm;
+      border-top: 0.3mm solid #D6D0C4;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #57534E;
+    }
+
+    /* Back Side Ledger + Sealed PIN Box */
+    .back-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25mm;
+      background: #D6D0C4;
+      border: 0.25mm solid #D6D0C4;
+      margin-top: 4mm;
+    }
+    .back-cell {
+      background: #FDFCF9;
+      padding: 2.5mm;
+    }
+    .bk {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 5.8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #847E73;
+      margin-bottom: 1mm;
+    }
+    .bv {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 7.2pt;
+      color: #141412;
+    }
+
+    .pin-seal-wrap {
+      margin: 6mm 0;
+      border: 0.35mm solid #141412;
+      background: #F6F4EE;
+      padding: 4mm;
+      text-align: center;
+    }
+    .pin-seal-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6.2pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #57534E;
+      margin-bottom: 2.5mm;
+    }
+    .pin-scratch-box {
+      border: 0.3mm dashed #57534E;
+      background: #FDFCF9;
+      padding: 3.5mm 2mm;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #141412;
+    }
+    .pin-sub {
+      margin-top: 2mm;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 5.8pt;
+      color: #847E73;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 4mm;
+      font-size: 7.2pt;
+      line-height: 1.5;
+      color: #57534E;
+    }
+    .steps-list li { margin-bottom: 1.5mm; }
+  </style>
+</head>
+<body>
+
+  <div class="print-instructions">
+    <div>
+      <strong>PRINT SPEC:</strong> 85mm × 120mm (Front &amp; Back) · Print at <strong>100% Scale</strong> on uncoated matte warm-ivory 300–350gsm cardstock. Replace the placeholder QR SVG with your live X Layer DeWEB QR from Issuer Studio, and cover the back PIN box with a 45×15mm silver scratch-off sticker.
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet">
+    <!-- FRONT OF CERTIFICATE CARD -->
+    <div class="card-wrap">
+      <div class="crop tl"></div><div class="crop tr"></div>
+      <div class="crop bl"></div><div class="crop br"></div>
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-wordmark" style="letter-spacing: 0.28em;">ETCH</span>
+            <span>ARCHIVAL CERTIFICATE</span>
+          </div>
+          <div class="card-brand">ATELIER PERAK NUSANTARA · YOGYAKARTA</div>
+          <h1 class="card-title">Hand-Forged 925 Sterling Filigree Signet Ring</h1>
+        </div>
+
+        <div>
+          <div class="qr-zone">
+            <!-- Replace with live generated QR pointing to https://<your-container>.tapekit.org/#0x... -->
+            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="#FFFFFF"/>
+              <!-- Finder Patterns -->
+              <rect x="6" y="6" width="24" height="24" fill="none" stroke="#141412" stroke-width="4"/>
+              <rect x="13" y="13" width="10" height="10" fill="#141412"/>
+              <rect x="70" y="6" width="24" height="24" fill="none" stroke="#141412" stroke-width="4"/>
+              <rect x="77" y="13" width="10" height="10" fill="#141412"/>
+              <rect x="6" y="70" width="24" height="24" fill="none" stroke="#141412" stroke-width="4"/>
+              <rect x="13" y="77" width="10" height="10" fill="#141412"/>
+              <!-- Data Matrix Placeholder -->
+              <rect x="38" y="8" width="6" height="6" fill="#141412"/>
+              <rect x="50" y="8" width="12" height="6" fill="#141412"/>
+              <rect x="38" y="20" width="18" height="6" fill="#141412"/>
+              <rect x="8" y="38" width="18" height="6" fill="#141412"/>
+              <rect x="34" y="38" width="32" height="24" fill="#FDFCF9" stroke="#141412" stroke-width="1.5"/>
+              <text x="50" y="48" text-anchor="middle" font-family="monospace" font-size="6.5" font-weight="700" fill="#141412">LIVE DEWEB</text>
+              <text x="50" y="56" text-anchor="middle" font-family="monospace" font-size="6" fill="#57534E">QR SLOT</text>
+              <rect x="74" y="38" width="18" height="6" fill="#141412"/>
+              <rect x="74" y="50" width="12" height="12" fill="#141412"/>
+              <rect x="38" y="70" width="12" height="6" fill="#141412"/>
+              <rect x="56" y="70" width="18" height="6" fill="#141412"/>
+              <rect x="38" y="82" width="24" height="10" fill="#141412"/>
+              <rect x="70" y="80" width="22" height="12" fill="#141412"/>
+            </svg>
+          </div>
+          <div class="qr-caption">
+            Point native camera to verify origin<br/>
+            No app download · No crypto wallet required
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <span>NO. KTG-SLV-2026-0042</span>
+          <span>IMMORTAL · X LAYER DEWEB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACK OF CERTIFICATE CARD -->
+    <div class="card-wrap">
+      <div class="crop tl"></div><div class="crop tr"></div>
+      <div class="crop bl"></div><div class="crop br"></div>
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-wordmark">PROVENANCE RECORD</span>
+            <span>EDITION 01 / 10</span>
+          </div>
+
+          <div class="back-grid">
+            <div class="back-cell">
+              <div class="bk">Serial Number</div>
+              <div class="bv">KTG-SLV-2026-0042</div>
+            </div>
+            <div class="back-cell">
+              <div class="bk">Material</div>
+              <div class="bv">925 Silver · 14.2g</div>
+            </div>
+            <div class="back-cell">
+              <div class="bk">Date Forged</div>
+              <div class="bv">28 NOV 2026</div>
+            </div>
+            <div class="back-cell">
+              <div class="bk">Warranty</div>
+              <div class="bv">24 MONTHS</div>
+            </div>
+          </div>
+
+          <div class="pin-seal-wrap">
+            <div class="pin-seal-label">One-Time Ownership Claim PIN</div>
+            <div class="pin-scratch-box">7K9M-2X4P</div>
+            <div class="pin-sub">Apply 45×15mm scratch-off seal over dashed frame</div>
+          </div>
+
+          <ol class="steps-list">
+            <li>Scan the front QR using your phone camera to open the permanent X Layer DeWEB passport.</li>
+            <li>Reveal the sealed PIN above and tap <strong>Claim Ownership (0 Gas)</strong> to bind first ownership.</li>
+            <li>Save your private Recovery Code for verified secondary resale. Copied QRs trigger an instant Clone Alert.</li>
+          </ol>
+        </div>
+
+        <div class="card-footer">
+          <span>CIRCUIT: ETCHVERIFYGATE</span>
+          <span>VERIFIED ON X LAYER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
